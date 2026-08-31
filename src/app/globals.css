@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #DCC7A1;
+  --primary-hover: #C8AF7E;
+  
+  --background: #FAF8F4;
+  --background-secondary: #F3EEE5;
+  --card-bg: #FFFFFF;
+  --dark-section: #26231F;
+  
+  --text-heading: #222222;
+  --text-body: #5B5B5B;
+  --text-muted: #8E8A84;
+  
+  --border-color: #E6DED2;
+  --border-color-light: rgba(230, 222, 210, 0.5);
+  
+  --success: #4A8F63;
+  --error: #C75B56;
+  --warning: #D49B34;
+  
+  --font-fraunces: 'Fraunces', Georgia, serif;
+  --font-inter: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #FAF8F4;
+  color: #5B5B5B;
+  font-family: var(--font-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Luxury Editorial Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF8F4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4C9B8;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B39965;
+}
+
+/* Glassmorphism & Panel Classes */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(230, 222, 210, 0.9);
+}
+
+.glass-nav {
+  background: rgba(250, 248, 244, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(230, 222, 210, 0.8);
+}
+
+/* Gold Gradient Text */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #1A1816 0%, #B39965 60%, #D49B34 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-border-glow {
+  box-shadow: 0 0 0 1px #DCC7A1, 0 8px 24px -4px rgba(212, 155, 52, 0.15);
+}
+
+/* Form element inputs */
+input, textarea, select {
+  accent-color: #DCC7A1;
+  color: #222222;
+  background-color: #FFFFFF;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(220, 199, 161, 0.4), 0 0 12px rgba(220, 199, 161, 0.2);
+  border-color: #DCC7A1 !important;
+}
+
+option {
+  background-color: #FFFFFF;
+  color: #222222;
+}

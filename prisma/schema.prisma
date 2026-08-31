@@ -1,0 +1,157 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String?
+  passwordHash String
+  role         Role      @default(ADMIN)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model CompanyProfile {
+  id                 String   @id @default("clownbros-profile")
+  companyName        String   @default("ClownBros Digital Ltd.")
+  tagline            String   @default("Modern Engineering Studio")
+  primaryEmail       String   @default("hello@clownbros.com")
+  supportEmail       String?  @default("singhmohit101103@gmail.com")
+  phone              String?
+  address            String?  @default("Global / Remote HQ")
+  instagramUrl       String?  @default("https://instagram.com/clownbros")
+  youtubeUrl         String?  @default("https://youtube.com/@clownbros")
+  linkedinUrl        String?  @default("https://linkedin.com/company/clownbros")
+  twitterUrl         String?  @default("https://x.com/clownbros")
+  githubUrl          String?  @default("https://github.com/clownbros")
+  announcementText   String?  @default("EST. 2026 — MODERN ENGINEERING STUDIO")
+  announcementActive Boolean  @default(true)
+  heroHeadline       String?  @default("From Concept to Impact.")
+  heroSubheadline    String?  @default("We engineer high-performance digital products.")
+  updatedAt          DateTime @updatedAt
+}
+
+model EcosystemItem {
+  id          String   @id @default(cuid())
+  title       String
+  category    String
+  tagline     String?
+  description String
+  logoUrl     String?
+  websiteUrl  String?
+  metrics     String?
+  featured    Boolean  @default(true)
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Inquiry {
+  id            String        @id @default(cuid())
+  name          String
+  email         String
+  company       String?
+  phone         String?
+  budget        String?
+  serviceNeeded String?
+  message       String
+  status        InquiryStatus @default(NEW)
+  internalNotes String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model Job {
+  id               String           @id @default(cuid())
+  slug             String           @unique
+  title            String
+  category         String
+  type             String
+  rate             String
+  location         String           @default("Remote (Global)")
+  skills           String[]
+  description      String
+  responsibilities String[]
+  requirements     String[]
+  featured         Boolean          @default(false)
+  isActive         Boolean          @default(true)
+  order            Int              @default(0)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  JobApplication   JobApplication[]
+}
+
+model JobApplication {
+  id             String            @id @default(cuid())
+  jobId          String?
+  applicantName  String
+  applicantEmail String
+  phone          String?
+  portfolioUrl   String?
+  linkedinUrl    String?
+  resumeUrl      String?
+  coverLetter    String?
+  status         ApplicationStatus @default(PENDING)
+  notes          String?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  Job            Job?              @relation(fields: [jobId], references: [id], onDelete: Cascade)
+}
+
+model Service {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  order        Int      @default(0)
+  num          String
+  title        String
+  summary      String?
+  description  String
+  capabilities String[]
+  category     String   @default("core")
+  iconName     String?
+  featured     Boolean  @default(true)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model TechStackItem {
+  id          String   @id @default(cuid())
+  name        String
+  category    String
+  description String
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum Role {
+  SUPERADMIN
+  ADMIN
+  EDITOR
+}
+
+enum ApplicationStatus {
+  PENDING
+  REVIEWING
+  SHORTLISTED
+  REJECTED
+  HIRED
+}
+
+enum InquiryStatus {
+  NEW
+  IN_REVIEW
+  CONTACTED
+  ARCHIVED
+}
