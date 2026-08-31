@@ -150,7 +150,7 @@ export function Topbar({ onSearchOpen, onToggleMobileMenu }: TopbarProps) {
 
         {/* Live Site Preview Link */}
         <a
-          href="http://localhost:3001"
+          href={process.env.NEXT_PUBLIC_SITE_URL || "https://clownbros.vercel.app"}
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#DCC7A1] hover:bg-[#C8AF7E] text-[#1A1816] text-xs font-mono font-bold uppercase tracking-wide transition-all shadow-sm whitespace-nowrap shrink-0"
