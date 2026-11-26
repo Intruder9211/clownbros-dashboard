@@ -11,27 +11,23 @@ export async function GET() {
   while (attempts < maxAttempts) {
     attempts++;
     try {
-      // Ping Neon serverless database
       await prisma.$queryRaw`SELECT 1`;
       const latency = Date.now() - start;
 
       return NextResponse.json({
         status: "connected",
-        database: "Neon PostgreSQL",
         latencyMs: latency,
         timestamp: new Date().toISOString(),
       });
-    } catch (error: any) {
-      console.warn(`Health check attempt ${attempts} failed:`, error?.message || error);
+    } catch (error) {
+      console.warn(`Health check attempt ${attempts} failed:`, error instanceof Error ? error.message : "unknown");
       if (attempts < maxAttempts) {
-        // Wait 1s before retrying to allow Neon compute to wake up
         await new Promise((r) => setTimeout(r, 1000));
       } else {
         return NextResponse.json(
           {
             status: "error",
-            message: "Database ping failed. Neon compute may be starting up.",
-            error: error instanceof Error ? error.message : String(error),
+            message: "Service temporarily unavailable.",
           },
           { status: 503 }
         );

@@ -12,9 +12,7 @@ import {
   Briefcase,
   Cpu,
   Settings,
-  Plus,
   ArrowRight,
-  ExternalLink,
 } from "lucide-react";
 
 interface ShellProps {
@@ -71,7 +69,7 @@ export function Shell({
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F4] text-[#222222] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#F2EFE7] text-[#171817] flex flex-col lg:flex-row">
       <Sidebar
         user={user}
         unreadInquiriesCount={unreadInquiriesCount}
@@ -79,12 +77,12 @@ export function Shell({
         isOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
       />
-      <div className="flex-1 min-w-0 flex flex-col bg-[#FAF8F4]">
+      <div className="flex-1 min-w-0 flex flex-col bg-[#F2EFE7]">
         <Topbar
           onSearchOpen={() => setSearchOpen(true)}
           onToggleMobileMenu={() => setMobileMenuOpen((prev) => !prev)}
         />
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 lg:ml-64 max-w-7xl w-full mx-auto animate-fade-in bg-[#FAF8F4] min-w-0">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 lg:ml-64 max-w-7xl w-full mx-auto animate-fade-in bg-[#F2EFE7] min-w-0">
           {children}
         </main>
       </div>
@@ -94,7 +92,7 @@ export function Shell({
         isOpen={searchOpen}
         onClose={() => setSearchOpen(false)}
         title="Command Palette"
-        subtitle="Quick jump to any module or manage studio assets"
+        subtitle="Quick jump to any studio module"
         maxWidth="lg"
       >
         <div className="space-y-4">
@@ -104,16 +102,16 @@ export function Shell({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Type a command or jump to page..."
-            className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#E6DED2] text-sm text-[#222222] placeholder:text-[#8E8A84] focus:border-[#DCC7A1] focus:ring-2 focus:ring-[#DCC7A1]/30 shadow-sm"
+            className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#171817]/[0.15] text-sm text-[#171817] placeholder:text-[#6B6A65] focus:border-[#F15A3B] focus:ring-2 focus:ring-[#F15A3B]/15"
           />
 
           <div className="space-y-1">
-            <div className="text-[10px] font-mono uppercase tracking-wider text-text-muted px-2 py-1 font-bold">
+            <div className="text-[10px] font-mono uppercase tracking-widest text-[#6B6A65] px-2 py-1 font-semibold">
               Actions & Routes
             </div>
             {filteredCommands.length === 0 ? (
-              <div className="p-4 text-center text-xs text-text-muted">
-                No matching actions found for "{searchQuery}"
+              <div className="p-4 text-center text-xs text-[#6B6A65] font-mono">
+                No matching actions found for &ldquo;{searchQuery}&rdquo;
               </div>
             ) : (
               filteredCommands.map((cmd) => {
@@ -122,15 +120,17 @@ export function Shell({
                   <button
                     key={cmd.name}
                     onClick={() => handleSelectCommand(cmd.href)}
-                    className="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-[#F3EEE5] border border-transparent hover:border-[#E6DED2] text-xs text-left group transition-all"
+                    className="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-[#EAE9E4] border border-transparent hover:border-[#171817]/[0.13] text-xs text-left group transition-all"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="p-1.5 rounded-lg bg-[#FAF8F4] border border-[#E6DED2] text-[#9B7020] group-hover:border-[#DCC7A1]">
+                      <div className="p-1.5 rounded-lg bg-[#F2EFE7] border border-[#171817]/[0.13] text-[#171817] group-hover:text-[#F15A3B] group-hover:border-[#F15A3B]/40 transition-colors">
                         <Icon className="w-3.5 h-3.5" />
                       </div>
-                      <span className="text-[#1A1816] font-semibold">{cmd.name}</span>
+                      <span className="font-display text-sm text-[#171817] font-medium">
+                        {cmd.name}
+                      </span>
                     </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-text-muted group-hover:text-[#9B7020] group-hover:translate-x-0.5 transition-transform" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#6B6A65] group-hover:text-[#F15A3B] group-hover:translate-x-0.5 transition-all" />
                   </button>
                 );
               })

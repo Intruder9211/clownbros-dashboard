@@ -47,21 +47,21 @@ export function TagInput({
   return (
     <div className={cn("space-y-1.5", className)}>
       {label && (
-        <label className="block text-xs font-mono font-bold uppercase tracking-wider text-[#9B7020]">
+        <label className="block text-xs font-mono font-semibold uppercase tracking-wider text-[#6B6A65]">
           {label}
         </label>
       )}
-      <div className="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-[#FFFFFF] border border-[#E6DED2] focus-within:border-[#DCC7A1] focus-within:ring-2 focus-within:ring-[#DCC7A1]/30 min-h-[48px] transition-all">
+      <div className="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-[#FFFFFF] border border-[#171817]/[0.15] focus-within:border-[#F15A3B] focus-within:ring-2 focus-within:ring-[#F15A3B]/15 min-h-[48px] transition-all">
         {tags.map((tag, index) => (
           <span
             key={index}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#F3EEE5] border border-[#E6DED2] text-xs font-mono font-medium text-[#222222]"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAE9E4] border border-[#171817]/[0.13] text-xs font-mono font-medium text-[#171817]"
           >
             <span>{tag}</span>
             <button
               type="button"
               onClick={() => removeTag(index)}
-              className="text-[#8E8A84] hover:text-[#C75B56] focus:outline-none transition-colors p-0.5 rounded"
+              className="text-[#6B6A65] hover:text-[#F15A3B] focus:outline-none transition-colors p-0.5 rounded-full"
             >
               <X className="w-3 h-3" />
             </button>
@@ -75,13 +75,13 @@ export function TagInput({
             onKeyDown={handleKeyDown}
             onBlur={addTag}
             placeholder={tags.length === 0 ? placeholder : "Add another tag..."}
-            className="w-full bg-transparent border-none text-sm text-[#222222] placeholder:text-[#8E8A84] focus:ring-0 focus:outline-none px-1 py-1"
+            className="w-full bg-transparent border-none text-sm text-[#171817] placeholder:text-[#6B6A65] focus:ring-0 focus:outline-none px-1 py-1"
           />
           {inputValue.trim() && (
             <button
               type="button"
               onClick={addTag}
-              className="px-2.5 py-1 rounded-lg bg-[#DCC7A1] hover:bg-[#C8AF7E] text-[#1A1816] font-bold text-xs font-mono flex items-center gap-1 transition-colors shadow-sm"
+              className="px-3 py-1 rounded-full bg-[#171817] hover:bg-[#F15A3B] text-[#F2EFE7] font-medium text-xs font-mono flex items-center gap-1 transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add</span>
@@ -89,7 +89,7 @@ export function TagInput({
           )}
         </div>
       </div>
-      {helperText && <p className="text-[11px] font-mono text-[#777065]">{helperText}</p>}
+      {helperText && <p className="text-[11px] font-mono text-[#6B6A65]">{helperText}</p>}
     </div>
   );
 }

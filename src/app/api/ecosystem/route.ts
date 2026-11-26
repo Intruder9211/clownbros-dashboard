@@ -1,10 +1,19 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getCorsHeaders, requireAdmin } from "@/lib/security";
+import { ecosystemCreateSchema, parseJsonBody } from "@/lib/validation";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export async function GET() {
+export async function OPTIONS(req: Request) {
+  return new NextResponse(null, {
+    status: 204,
+    headers: getCorsHeaders(req, "GET, OPTIONS"),
+  });
+}
+
+export async function GET(req: Request) {
   try {
     const items = await prisma.ecosystemItem.findMany({
       orderBy: { order: "asc" },
@@ -12,7 +21,7 @@ export async function GET() {
     return NextResponse.json(items, {
       headers: {
         "Cache-Control": "public, s-maxage=5, stale-while-revalidate=30",
-        "Access-Control-Allow-Origin": "*",
+        ...getCorsHeaders(req, "GET, OPTIONS"),
       },
     });
   } catch (error) {
@@ -22,26 +31,26 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  const auth = await requireAdmin(req, ["SUPERADMIN", "ADMIN", "EDITOR"]);
+  if (!auth.ok) return auth.response;
+
   try {
-    const body = await req.json();
-    const { title, category, tagline, description, logoUrl, websiteUrl, metrics, featured, isActive, order } = body;
+    const parsed = await parseJsonBody(req, ecosystemCreateSchema);
+    if (!parsed.ok) return parsed.response;
 
-    if (!title || !description) {
-      return NextResponse.json({ error: "Title and description are required" }, { status: 400 });
-    }
-
+    const d = parsed.data;
     const item = await prisma.ecosystemItem.create({
       data: {
-        title,
-        category: category || "Internal Engine",
-        tagline: tagline || null,
-        description,
-        logoUrl: logoUrl || null,
-        websiteUrl: websiteUrl || null,
-        metrics: metrics || null,
-        featured: Boolean(featured),
-        isActive: isActive !== undefined ? Boolean(isActive) : true,
-        order: Number(order) || 0,
+        title: d.title,
+        category: d.category || "Internal Engine",
+        tagline: d.tagline || null,
+        description: d.description,
+        logoUrl: d.logoUrl || null,
+        websiteUrl: d.websiteUrl || null,
+        metrics: d.metrics || null,
+        featured: d.featured ?? false,
+        isActive: d.isActive ?? true,
+        order: d.order ?? 0,
       },
     });
 

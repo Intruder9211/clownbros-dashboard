@@ -70,29 +70,29 @@ export function Modal({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100]"
+            className="fixed inset-0 bg-[#171817]/60 backdrop-blur-sm z-[100]"
           />
 
           {/* Modal Card */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 15 }}
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 15 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
-              "relative w-full bg-[#FFFFFF] border border-[#E6DED2] shadow-2xl rounded-2xl z-[101] flex flex-col max-h-[88vh] overflow-hidden my-auto",
+              "relative w-full bg-[#FFFFFF] border border-[#171817]/[0.15] shadow-2xl rounded-2xl z-[101] flex flex-col max-h-[88vh] overflow-hidden my-auto",
               maxWClasses[maxWidth],
               className
             )}
           >
             {/* Header (Sticky) */}
-            <div className="flex items-start justify-between px-6 py-4.5 border-b border-[#E6DED2] bg-[#FAF8F4] shrink-0">
+            <div className="flex items-start justify-between px-6 py-4 border-b border-[#171817]/[0.13] bg-[#F2EFE7] shrink-0">
               <div className="pr-4">
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#1A1816] tracking-tight">
+                <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#171817] tracking-tight">
                   {title}
                 </h3>
                 {subtitle && (
-                  <p className="text-xs sm:text-sm text-[#9B7020] mt-1 font-mono font-medium">
+                  <p className="text-xs sm:text-sm text-[#F15A3B] mt-0.5 font-mono font-medium">
                     {subtitle}
                   </p>
                 )}
@@ -100,7 +100,7 @@ export function Modal({
               <button
                 type="button"
                 onClick={onClose}
-                className="p-2 rounded-lg text-[#777065] hover:text-text-primary hover:bg-[#F3EEE5] border border-transparent hover:border-[#E6DED2] transition-colors shrink-0"
+                className="p-2 rounded-full text-[#6B6A65] hover:text-[#171817] hover:bg-[#EAE9E4] border border-transparent hover:border-[#171817]/[0.13] transition-colors shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>

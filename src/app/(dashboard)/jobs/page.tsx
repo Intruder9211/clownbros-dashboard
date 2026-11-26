@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import {
@@ -288,17 +288,17 @@ export default function JobsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1A1816]">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#171817]">
             Careers & Talent Pipeline
           </h1>
-          <p className="text-xs sm:text-sm text-[#555048] mt-1">
+          <p className="text-xs sm:text-sm text-[#6B6A65] mt-1">
             Manage open contract roles, hourly rates, candidate portfolios, and recruitment dossiers.
           </p>
         </div>
 
         <button
           onClick={() => handleOpenJobModal()}
-          className="px-5 py-2.5 rounded-xl bg-[#DCC7A1] text-[#1A1816] hover:bg-[#C8AF7E] text-[#1A1816] text-xs font-semibold uppercase tracking-wider font-mono flex items-center gap-2 transition-all shadow-sm hover:shadow-md"
+          className="px-5 py-2.5 rounded-xl bg-[#171817] text-[#F2EFE7] hover:bg-[#F15A3B] text-[#171817] text-xs font-semibold uppercase tracking-wider font-mono flex items-center gap-2 transition-all shadow-sm hover:shadow-md"
         >
           <Plus className="w-4 h-4" />
           <span>Post New Opening</span>
@@ -306,13 +306,13 @@ export default function JobsPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pb-2 border-b border-[#E6DED2]">
-        <div className="flex items-center gap-1.5 sm:gap-2 bg-[#F3EEE5] p-1.5 rounded-xl border border-[#E6DED2] overflow-x-auto shrink-0">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pb-2 border-b border-[#171817]/[0.13]">
+        <div className="flex items-center gap-1.5 sm:gap-2 bg-[#EAE9E4] p-1.5 rounded-xl border border-[#171817]/[0.13] overflow-x-auto shrink-0">
           <button
             onClick={() => setActiveTab("jobs")}
             className={`px-3 sm:px-4 py-2 rounded-lg text-xs font-medium font-mono uppercase tracking-wider transition-all whitespace-nowrap shrink-0 ${
-              activeTab === "jobs" ? "bg-[#26231F] text-[#FFFFFF] font-bold shadow-sm"
-                : "text-[#4A453E] hover:text-[#000000] hover:bg-[#EAE2D5] font-bold"
+              activeTab === "jobs" ? "bg-[#171817] text-[#FFFFFF] font-bold shadow-sm"
+                : "text-[#222322] hover:text-[#171817] hover:bg-[#EAE9E4] font-bold"
             }`}
           >
             Open Positions ({jobs.length})
@@ -320,8 +320,8 @@ export default function JobsPage() {
           <button
             onClick={() => setActiveTab("applications")}
             className={`px-3 sm:px-4 py-2 rounded-lg text-xs font-medium font-mono uppercase tracking-wider transition-all whitespace-nowrap shrink-0 ${
-              activeTab === "applications" ? "bg-[#26231F] text-[#FFFFFF] font-bold shadow-sm"
-                : "text-[#4A453E] hover:text-[#000000] hover:bg-[#EAE2D5] font-bold"
+              activeTab === "applications" ? "bg-[#171817] text-[#FFFFFF] font-bold shadow-sm"
+                : "text-[#222322] hover:text-[#171817] hover:bg-[#EAE9E4] font-bold"
             }`}
           >
             Candidate Pipeline ({applications.length})
@@ -334,7 +334,7 @@ export default function JobsPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E6DED2] text-xs text-[#1A1816] font-mono uppercase font-bold focus:border-[#DCC7A1] shadow-sm"
+              className="px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#171817]/[0.13] text-xs text-[#171817] font-mono uppercase font-bold focus:border-[#F15A3B] shadow-sm"
             >
               <option value="ALL">All Statuses</option>
               <option value="PENDING">Pending</option>
@@ -346,13 +346,13 @@ export default function JobsPage() {
           )}
 
           <div className="relative min-w-[240px]">
-            <Search className="w-4 h-4 text-[#8E8A84] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#6B6A65] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search positions or candidates..."
-              className="w-full pl-10 pr-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E6DED2] text-xs text-[#1A1816] placeholder:text-[#8E8A84] focus:border-[#DCC7A1] shadow-sm"
+              className="w-full pl-10 pr-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#171817]/[0.13] text-xs text-[#171817] placeholder:text-[#6B6A65] focus:border-[#F15A3B] shadow-sm"
             />
           </div>
         </div>
@@ -360,14 +360,14 @@ export default function JobsPage() {
 
       {loading ? (
         <div className="p-16 flex flex-col items-center justify-center gap-3">
-          <Loader2 className="w-6 h-6 animate-spin text-[#9B7020]" />
-          <span className="text-xs font-mono text-[#555048]">Syncing with Neon DB...</span>
+          <Loader2 className="w-6 h-6 animate-spin text-[#D13F20]" />
+          <span className="text-xs font-mono text-[#6B6A65]">Syncing with Neon DB...</span>
         </div>
       ) : activeTab === "jobs" ? (
         /* JOBS LIST */
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {filteredJobs.length === 0 ? (
-            <div className="col-span-2 p-12 text-center rounded-2xl bg-[#FFFFFF] border border-[#E6DED2] text-xs font-mono text-[#777065] shadow-sm">
+            <div className="col-span-2 p-12 text-center rounded-2xl bg-[#FFFFFF] border border-[#171817]/[0.13] text-xs font-mono text-[#6B6A65] shadow-sm">
               No job openings found. Click "+ Post New Opening" to create one.
             </div>
           ) : (
@@ -375,11 +375,11 @@ export default function JobsPage() {
               <div
                 key={job.id}
                 className={`p-6 rounded-2xl bg-[#FFFFFF] border transition-all duration-200 shadow-sm hover:shadow-lg hover:-translate-y-0.5 flex flex-col justify-between group ${
-                  job.isActive ? "border-[#E6DED2] hover:border-[#DCC7A1]" : "border-[#E6DED2]/40 opacity-60"
+                  job.isActive ? "border-[#171817]/[0.13] hover:border-[#F15A3B]" : "border-[#171817]/[0.13]/40 opacity-60"
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between pb-3 border-b border-[#E6DED2] mb-3">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#171817]/[0.13] mb-3">
                     <div className="flex items-center gap-2 flex-wrap">
                       <Badge variant="outline">{job.category}</Badge>
                       <Badge variant="gold">{job.type}</Badge>
@@ -404,14 +404,14 @@ export default function JobsPage() {
                       </button>
                       <button
                         onClick={() => handleOpenJobModal(job)}
-                        className="p-1.5 rounded-lg text-[#8E8A84] hover:text-[#9B7020] hover:bg-[#F3EEE5] border border-transparent hover:border-[#E6DED2] transition-colors"
+                        className="p-1.5 rounded-lg text-[#6B6A65] hover:text-[#D13F20] hover:bg-[#EAE9E4] border border-transparent hover:border-[#171817]/[0.13] transition-colors"
                         title="Edit Job Opening"
                       >
                         <Edit2 className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleDeleteJob(job.id, job.title)}
-                        className="p-1.5 rounded-lg text-[#8E8A84] hover:text-rose-500 hover:bg-[#F3EEE5] border border-transparent hover:border-[#E6DED2] transition-colors"
+                        className="p-1.5 rounded-lg text-[#6B6A65] hover:text-rose-500 hover:bg-[#EAE9E4] border border-transparent hover:border-[#171817]/[0.13] transition-colors"
                         title="Delete Job Opening"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -421,29 +421,29 @@ export default function JobsPage() {
 
                   <h3
                     onClick={() => handleOpenJobModal(job)}
-                    className="font-serif text-lg font-bold text-[#1A1816] group-hover:text-[#9B7020] transition-colors cursor-pointer"
+                    className="font-display text-lg font-bold text-[#171817] group-hover:text-[#D13F20] transition-colors cursor-pointer"
                   >
                     {job.title}
                   </h3>
 
-                  <div className="flex flex-wrap items-center gap-4 mt-2.5 text-xs text-[#5B5B5B] font-mono">
+                  <div className="flex flex-wrap items-center gap-4 mt-2.5 text-xs text-[#6B6A65] font-mono">
                     {job.rate && (
-                      <span className="flex items-center gap-1 text-[#9B7020] font-bold">
+                      <span className="flex items-center gap-1 text-[#D13F20] font-bold">
                         <DollarSign className="w-3.5 h-3.5" />
                         {job.rate}
                       </span>
                     )}
                     <span className="flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#8E8A84]" />
+                      <MapPin className="w-3.5 h-3.5 text-[#6B6A65]" />
                       {job.location}
                     </span>
-                    <span className="flex items-center gap-1 text-[#8E8A84]">
+                    <span className="flex items-center gap-1 text-[#6B6A65]">
                       <Users className="w-3.5 h-3.5" />
                       {job._count?.JobApplication || job._count?.applications || 0} applicants
                     </span>
                   </div>
 
-                  <p className="text-xs text-[#5B5B5B] mt-3 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-[#6B6A65] mt-3 line-clamp-2 leading-relaxed">
                     {job.description}
                   </p>
 
@@ -453,7 +453,7 @@ export default function JobsPage() {
                       {job.skills.map((skill, i) => (
                         <span
                           key={i}
-                          className="text-[11px] font-mono px-2.5 py-0.5 rounded-lg bg-[#F3EEE5] border border-[#E6DED2] text-[#222222] font-medium"
+                          className="text-[11px] font-mono px-2.5 py-0.5 rounded-lg bg-[#EAE9E4] border border-[#171817]/[0.13] text-[#171817] font-medium"
                         >
                           {skill}
                         </span>
@@ -462,12 +462,12 @@ export default function JobsPage() {
                   )}
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-[#E6DED2] flex items-center justify-between text-[11px] font-mono text-[#8E8A84]">
+                <div className="mt-5 pt-3 border-t border-[#171817]/[0.13] flex items-center justify-between text-[11px] font-mono text-[#6B6A65]">
                   <span>Slug: /{job.slug}</span>
                   <div className="flex items-center gap-3">
                     <button
                       onClick={() => handleOpenJobModal(job)}
-                      className="text-[#9B7020] hover:text-[#7D5A18] font-bold underline flex items-center gap-1"
+                      className="text-[#D13F20] hover:text-[#171817] font-bold underline flex items-center gap-1"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
                       <span>Edit Details</span>
@@ -477,7 +477,7 @@ export default function JobsPage() {
                         setActiveTab("applications");
                         setSearchQuery(job.title);
                       }}
-                      className="text-[#5B5B5B] hover:text-[#1A1816] font-bold underline"
+                      className="text-[#6B6A65] hover:text-[#171817] font-bold underline"
                     >
                       Candidates →
                     </button>
@@ -491,36 +491,36 @@ export default function JobsPage() {
         /* CANDIDATE APPLICATIONS VIEW */
         <div className="space-y-3">
           {filteredApplications.length === 0 ? (
-            <div className="p-12 text-center rounded-2xl bg-[#FFFFFF] border border-[#E6DED2] text-xs font-mono text-[#777065]">
+            <div className="p-12 text-center rounded-2xl bg-[#FFFFFF] border border-[#171817]/[0.13] text-xs font-mono text-[#6B6A65]">
               No job applications found matching filter.
             </div>
           ) : (
             filteredApplications.map((app) => (
               <div
                 key={app.id}
-                className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6DED2] hover:border-[#DCC7A1] transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-card"
+                className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#171817]/[0.13] hover:border-[#F15A3B] transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-card"
               >
                 <div className="space-y-1.5 min-w-0 flex-1">
                   <div className="flex items-center gap-3 flex-wrap">
-                    <h4 className="font-serif text-base font-semibold text-[#1A1816]">
+                    <h4 className="font-display text-base font-semibold text-[#171817]">
                       {app.applicantName}
                     </h4>
-                    <span className="text-xs font-mono text-[#9B7020]">
+                    <span className="text-xs font-mono text-[#D13F20]">
                       → {app.Job?.title || app.job?.title || "Role Opening"}
                     </span>
-                    <span className="text-[10px] font-mono text-[#777065]">
+                    <span className="text-[10px] font-mono text-[#6B6A65]">
                       {formatTimeAgo(app.createdAt)}
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-4 text-xs text-[#555048] font-mono">
+                  <div className="flex flex-wrap items-center gap-4 text-xs text-[#6B6A65] font-mono">
                     <span className="flex items-center gap-1">
-                      <Mail className="w-3.5 h-3.5 text-[#777065]" />
+                      <Mail className="w-3.5 h-3.5 text-[#6B6A65]" />
                       {app.applicantEmail}
                     </span>
                     {app.phone && (
                       <span className="flex items-center gap-1">
-                        <Phone className="w-3.5 h-3.5 text-[#777065]" />
+                        <Phone className="w-3.5 h-3.5 text-[#6B6A65]" />
                         {app.phone}
                       </span>
                     )}
@@ -533,7 +533,7 @@ export default function JobsPage() {
                         href={app.portfolioUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-[#9B7020] hover:text-[#9B7020] flex items-center gap-1 underline font-mono text-[11px]"
+                        className="text-[#D13F20] hover:text-[#D13F20] flex items-center gap-1 underline font-mono text-[11px]"
                       >
                         <span>Portfolio</span>
                         <ExternalLink className="w-3 h-3" />
@@ -544,7 +544,7 @@ export default function JobsPage() {
                         href={app.linkedinUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-[#9B7020] hover:text-[#9B7020] flex items-center gap-1 underline font-mono text-[11px]"
+                        className="text-[#D13F20] hover:text-[#D13F20] flex items-center gap-1 underline font-mono text-[11px]"
                       >
                         <span>LinkedIn</span>
                         <ExternalLink className="w-3 h-3" />
@@ -555,7 +555,7 @@ export default function JobsPage() {
                         href={app.resumeUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-[#9B7020] hover:text-[#9B7020] flex items-center gap-1 underline font-mono text-[11px]"
+                        className="text-[#D13F20] hover:text-[#D13F20] flex items-center gap-1 underline font-mono text-[11px]"
                       >
                         <span>Resume</span>
                         <FileText className="w-3 h-3" />
@@ -569,7 +569,7 @@ export default function JobsPage() {
                   <select
                     value={app.status}
                     onChange={(e) => handleUpdateAppStatus(app.id, e.target.value)}
-                    className="px-3 py-2 rounded-lg bg-[#F9F6F0] border border-[#E6DED2] text-xs font-mono uppercase font-semibold text-[#1A1816] focus:border-[#DCC7A1]"
+                    className="px-3 py-2 rounded-lg bg-[#F7F5F0] border border-[#171817]/[0.13] text-xs font-mono uppercase font-semibold text-[#171817] focus:border-[#F15A3B]"
                   >
                     <option value="PENDING">PENDING</option>
                     <option value="REVIEWING">REVIEWING</option>
@@ -583,7 +583,7 @@ export default function JobsPage() {
                       setSelectedApp(app);
                       setAppNotes(app.notes || "");
                     }}
-                    className="px-4 py-2 rounded-lg bg-[#DCC7A1] hover:bg-[#C8AF7E] text-xs font-mono uppercase text-[#1A1816] font-bold transition-all font-semibold"
+                    className="px-4 py-2 rounded-lg bg-[#F15A3B] hover:bg-[#F15A3B] text-xs font-mono uppercase text-[#171817] font-bold transition-all font-semibold"
                   >
                     Review Dossier
                   </button>
@@ -605,7 +605,7 @@ export default function JobsPage() {
         <form onSubmit={handleSaveJob} className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
                 Position Title *
               </label>
               <input
@@ -614,17 +614,17 @@ export default function JobsPage() {
                 value={jobForm.title || ""}
                 onChange={(e) => handleTitleChange(e.target.value)}
                 placeholder="e.g. Senior Full-Stack Founding Engineer"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] placeholder:text-[#8E8A84] focus:border-[#DCC7A1] focus:ring-1 focus:ring-[#DCC7A1]/30"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] placeholder:text-[#6B6A65] focus:border-[#F15A3B] focus:ring-1 focus:ring-[#F15A3B]/30"
               />
             </div>
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
                 Category
               </label>
               <select
                 value={jobForm.category || "Engineering"}
                 onChange={(e) => setJobForm({ ...jobForm, category: e.target.value })}
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] focus:border-[#DCC7A1] focus:ring-1 focus:ring-[#DCC7A1]/30"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] focus:border-[#F15A3B] focus:ring-1 focus:ring-[#F15A3B]/30"
               >
                 <option value="Engineering">Engineering</option>
                 <option value="AI/ML">AI / Machine Learning</option>
@@ -637,7 +637,7 @@ export default function JobsPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
                 Employment Type
               </label>
               <input
@@ -645,11 +645,11 @@ export default function JobsPage() {
                 value={jobForm.type || ""}
                 onChange={(e) => setJobForm({ ...jobForm, type: e.target.value })}
                 placeholder="Full-Time / Contract"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] placeholder:text-[#8E8A84] focus:border-[#DCC7A1]"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] placeholder:text-[#6B6A65] focus:border-[#F15A3B]"
               />
             </div>
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
                 Rate / Compensation
               </label>
               <input
@@ -657,11 +657,11 @@ export default function JobsPage() {
                 value={jobForm.rate || ""}
                 onChange={(e) => setJobForm({ ...jobForm, rate: e.target.value })}
                 placeholder="$140 - $200 / hr"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] placeholder:text-[#8E8A84] focus:border-[#DCC7A1] font-mono"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] placeholder:text-[#6B6A65] focus:border-[#F15A3B] font-mono"
               />
             </div>
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
                 Location
               </label>
               <input
@@ -669,17 +669,17 @@ export default function JobsPage() {
                 value={jobForm.location || ""}
                 onChange={(e) => setJobForm({ ...jobForm, location: e.target.value })}
                 placeholder="Remote (Global)"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] placeholder:text-[#8E8A84] focus:border-[#DCC7A1]"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] placeholder:text-[#6B6A65] focus:border-[#F15A3B]"
               />
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] font-semibold">
                 URL Slug *
               </label>
-              <span className="text-[11px] font-mono text-[#777065]">Unique route identifier</span>
+              <span className="text-[11px] font-mono text-[#6B6A65]">Unique route identifier</span>
             </div>
             <input
               type="text"
@@ -687,12 +687,12 @@ export default function JobsPage() {
               value={jobForm.slug || ""}
               onChange={(e) => setJobForm({ ...jobForm, slug: e.target.value })}
               placeholder="senior-fullstack-founding-engineer"
-              className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#7D5A18] font-mono focus:border-[#DCC7A1]"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] font-mono focus:border-[#F15A3B]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
               Job Description *
             </label>
             <textarea
@@ -701,7 +701,7 @@ export default function JobsPage() {
               value={jobForm.description || ""}
               onChange={(e) => setJobForm({ ...jobForm, description: e.target.value })}
               placeholder="High-level mission, engineering mandate, and studio impact"
-              className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] placeholder:text-[#8E8A84] focus:border-[#DCC7A1] leading-relaxed"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] placeholder:text-[#6B6A65] focus:border-[#F15A3B] leading-relaxed"
             />
           </div>
 
@@ -727,7 +727,7 @@ export default function JobsPage() {
             placeholder="Type requirement and press Enter..."
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-[#F9F6F0] border border-[#E6DED2]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13]">
             <Switch
               label="Live / Active Opening"
               description="Visible to applicants on public website"
@@ -743,18 +743,18 @@ export default function JobsPage() {
           </div>
 
           {/* Sticky Action Footer */}
-          <div className="pt-4 border-t border-[#E6DED2] flex items-center justify-end gap-3 sticky bottom-0 bg-[#FFFFFF] py-2 z-10">
+          <div className="pt-4 border-t border-[#171817]/[0.13] flex items-center justify-end gap-3 sticky bottom-0 bg-[#FFFFFF] py-2 z-10">
             <button
               type="button"
               onClick={() => setIsJobModalOpen(false)}
-              className="px-5 py-2.5 rounded-xl border border-[#D4C9B8] text-xs font-mono uppercase text-[#332F2A] hover:text-[#000000] hover:bg-[#EAE2D5] font-bold transition-colors"
+              className="px-5 py-2.5 rounded-xl border border-[#171817]/25 text-xs font-mono uppercase text-[#222322] hover:text-[#171817] hover:bg-[#EAE9E4] font-bold transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmittingJob}
-              className="px-6 py-2.5 rounded-xl bg-[#DCC7A1] text-[#1A1816] hover:bg-[#C8AF7E] text-[#1A1816] text-xs font-semibold font-mono uppercase tracking-wider flex items-center gap-2 shadow-sm hover:shadow-md disabled:opacity-50"
+              className="px-6 py-2.5 rounded-xl bg-[#171817] text-[#F2EFE7] hover:bg-[#F15A3B] text-[#171817] text-xs font-semibold font-mono uppercase tracking-wider flex items-center gap-2 shadow-sm hover:shadow-md disabled:opacity-50"
             >
               {isSubmittingJob ? (
                 <>
@@ -783,25 +783,25 @@ export default function JobsPage() {
         {selectedApp && (
           <div className="space-y-5">
             {/* Quick Contact & Links */}
-            <div className="p-4 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+            <div className="p-4 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
               <div>
-                <span className="text-[#777065] block">Email:</span>
-                <span className="text-[#1A1816] select-all font-semibold">{selectedApp.applicantEmail}</span>
+                <span className="text-[#6B6A65] block">Email:</span>
+                <span className="text-[#171817] select-all font-semibold">{selectedApp.applicantEmail}</span>
               </div>
               {selectedApp.phone && (
                 <div>
-                  <span className="text-[#777065] block">Phone:</span>
-                  <span className="text-[#1A1816] select-all">{selectedApp.phone}</span>
+                  <span className="text-[#6B6A65] block">Phone:</span>
+                  <span className="text-[#171817] select-all">{selectedApp.phone}</span>
                 </div>
               )}
               {selectedApp.portfolioUrl && (
                 <div>
-                  <span className="text-[#777065] block">Portfolio:</span>
+                  <span className="text-[#6B6A65] block">Portfolio:</span>
                   <a
                     href={selectedApp.portfolioUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[#9B7020] hover:underline flex items-center gap-1"
+                    className="text-[#D13F20] hover:underline flex items-center gap-1"
                   >
                     <span>Visit Portfolio</span>
                     <ExternalLink className="w-3 h-3" />
@@ -810,12 +810,12 @@ export default function JobsPage() {
               )}
               {selectedApp.linkedinUrl && (
                 <div>
-                  <span className="text-[#777065] block">LinkedIn:</span>
+                  <span className="text-[#6B6A65] block">LinkedIn:</span>
                   <a
                     href={selectedApp.linkedinUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[#9B7020] hover:underline flex items-center gap-1"
+                    className="text-[#D13F20] hover:underline flex items-center gap-1"
                   >
                     <span>View Profile</span>
                     <ExternalLink className="w-3 h-3" />
@@ -827,10 +827,10 @@ export default function JobsPage() {
             {/* Cover Letter */}
             {selectedApp.coverLetter && (
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+                <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
                   Candidate Note / Cover Letter
                 </label>
-                <div className="p-4 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-xs sm:text-sm text-[#1A1816] leading-relaxed whitespace-pre-wrap">
+                <div className="p-4 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-xs sm:text-sm text-[#171817] leading-relaxed whitespace-pre-wrap">
                   {selectedApp.coverLetter}
                 </div>
               </div>
@@ -838,7 +838,7 @@ export default function JobsPage() {
 
             {/* Recruiter Internal Notes */}
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
                 Internal Recruiter Notes & Evaluation
               </label>
               <textarea
@@ -846,13 +846,13 @@ export default function JobsPage() {
                 value={appNotes}
                 onChange={(e) => setAppNotes(e.target.value)}
                 placeholder="Add confidential notes on interview performance, rate expectations, and technical feedback..."
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-xs text-[#1A1816] focus:border-[#DCC7A1] leading-relaxed"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-xs text-[#171817] focus:border-[#F15A3B] leading-relaxed"
               />
               <div className="flex justify-end mt-2">
                 <button
                   type="button"
                   onClick={() => handleSaveAppNotes(selectedApp.id)}
-                  className="px-4 py-1.5 rounded-lg bg-[#DCC7A1] hover:bg-[#C8AF7E] text-xs font-mono uppercase text-[#1A1816] font-bold font-semibold"
+                  className="px-4 py-1.5 rounded-lg bg-[#F15A3B] hover:bg-[#F15A3B] text-xs font-mono uppercase text-[#171817] font-bold font-semibold"
                 >
                   Save Recruiter Notes
                 </button>
@@ -860,9 +860,9 @@ export default function JobsPage() {
             </div>
 
             {/* Status Switcher Footer */}
-            <div className="pt-4 border-t border-[#E6DED2] flex items-center justify-between flex-wrap gap-3">
+            <div className="pt-4 border-t border-[#171817]/[0.13] flex items-center justify-between flex-wrap gap-3">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono uppercase text-[#777065]">Status:</span>
+                <span className="text-xs font-mono uppercase text-[#6B6A65]">Status:</span>
                 <Badge
                   variant={
                     selectedApp.status === "HIRED"
@@ -882,7 +882,7 @@ export default function JobsPage() {
                 <button
                   type="button"
                   onClick={() => handleUpdateAppStatus(selectedApp.id, "SHORTLISTED")}
-                  className="px-3.5 py-1.5 rounded-lg bg-gold/15 hover:bg-gold/25 text-[#9B7020] border border-gold/40 text-xs font-mono uppercase font-semibold"
+                  className="px-3.5 py-1.5 rounded-lg bg-[#FCEAE2] hover:bg-[#FCEAE2] text-[#D13F20] border border-[#F15A3B]/35 text-xs font-mono uppercase font-semibold"
                 >
                   Shortlist
                 </button>

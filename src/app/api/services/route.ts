@@ -1,10 +1,19 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getCorsHeaders, requireAdmin } from "@/lib/security";
+import { parseJsonBody, serviceCreateSchema } from "@/lib/validation";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export async function GET() {
+export async function OPTIONS(req: Request) {
+  return new NextResponse(null, {
+    status: 204,
+    headers: getCorsHeaders(req, "GET, OPTIONS"),
+  });
+}
+
+export async function GET(req: Request) {
   try {
     const services = await prisma.service.findMany({
       orderBy: { order: "asc" },
@@ -12,7 +21,7 @@ export async function GET() {
     return NextResponse.json(services, {
       headers: {
         "Cache-Control": "public, s-maxage=5, stale-while-revalidate=30",
-        "Access-Control-Allow-Origin": "*",
+        ...getCorsHeaders(req, "GET, OPTIONS"),
       },
     });
   } catch (error) {
@@ -22,26 +31,27 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  const auth = await requireAdmin(req, ["SUPERADMIN", "ADMIN", "EDITOR"]);
+  if (!auth.ok) return auth.response;
+
   try {
-    const body = await req.json();
-    const { title, slug, num, summary, description, capabilities, category, featured, isActive, order } = body;
+    const parsed = await parseJsonBody(req, serviceCreateSchema);
+    if (!parsed.ok) return parsed.response;
 
-    if (!title || !slug) {
-      return NextResponse.json({ error: "Title and slug are required" }, { status: 400 });
-    }
-
+    const d = parsed.data;
     const service = await prisma.service.create({
       data: {
-        title,
-        slug: slug.toLowerCase().trim().replace(/[^a-z0-9-]+/g, "-"),
-        num: num || "01",
-        summary: summary || "",
-        description: description || "",
-        capabilities: Array.isArray(capabilities) ? capabilities : [],
-        category: category || "Engineering",
-        featured: Boolean(featured),
-        isActive: isActive !== undefined ? Boolean(isActive) : true,
-        order: Number(order) || 0,
+        title: d.title,
+        slug: d.slug.toLowerCase().trim().replace(/[^a-z0-9-]+/g, "-"),
+        num: d.num || "01",
+        summary: d.summary || "",
+        description: d.description || "",
+        capabilities: d.capabilities || [],
+        category: d.category || "Engineering",
+        iconName: d.iconName || null,
+        featured: d.featured ?? false,
+        isActive: d.isActive ?? true,
+        order: d.order ?? 0,
       },
     });
 

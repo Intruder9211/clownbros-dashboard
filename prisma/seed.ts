@@ -7,7 +7,13 @@ async function main() {
   console.log("Seeding ClownBros Matrix HQ database...");
 
   // 1. Seed Superadmin User
-  const passwordHash = await bcrypt.hash("clownbros2026!", 10);
+  const seedPassword = process.env.SEED_ADMIN_PASSWORD;
+  if (!seedPassword || seedPassword.length < 12) {
+    throw new Error(
+      "SEED_ADMIN_PASSWORD environment variable must be set (min 12 chars) before running prisma/seed.ts."
+    );
+  }
+  const passwordHash = await bcrypt.hash(seedPassword, 12);
   const admin = await prisma.adminUser.upsert({
     where: { email: "admin@clownbros.com" },
     update: {

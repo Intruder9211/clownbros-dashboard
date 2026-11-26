@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import {
@@ -103,8 +103,8 @@ export default function SettingsPage() {
   if (loading) {
     return (
       <div className="p-16 flex flex-col items-center justify-center gap-3">
-        <Loader2 className="w-6 h-6 animate-spin text-[#9B7020]" />
-        <span className="text-xs font-mono text-[#555048]">Loading studio configuration...</span>
+        <Loader2 className="w-6 h-6 animate-spin text-[#D13F20]" />
+        <span className="text-xs font-mono text-[#6B6A65]">Loading studio configuration...</span>
       </div>
     );
   }
@@ -114,10 +114,10 @@ export default function SettingsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1A1816]">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#171817]">
             Agency Master Settings & Broadcast
           </h1>
-          <p className="text-xs sm:text-sm text-[#555048] mt-1">
+          <p className="text-xs sm:text-sm text-[#6B6A65] mt-1">
             Global studio parameters, announcement banner controls, hero copy, and communication channels.
           </p>
         </div>
@@ -125,7 +125,7 @@ export default function SettingsPage() {
         <button
           onClick={() => handleSave()}
           disabled={saving}
-          className="px-6 py-2.5 rounded-xl bg-[#DCC7A1] text-[#1A1816] hover:bg-[#C8AF7E] text-[#1A1816] font-semibold text-xs font-mono uppercase tracking-wider flex items-center gap-2 transition-all shadow-sm hover:shadow-md disabled:opacity-50"
+          className="px-6 py-2.5 rounded-xl bg-[#171817] text-[#F2EFE7] hover:bg-[#F15A3B] text-[#171817] font-semibold text-xs font-mono uppercase tracking-wider flex items-center gap-2 transition-all shadow-sm hover:shadow-md disabled:opacity-50"
         >
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           <span>Save Changes</span>
@@ -134,17 +134,17 @@ export default function SettingsPage() {
 
       <form onSubmit={handleSave} className="space-y-8">
         {/* Section 1: Live Announcement Bar */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#E6DED2] space-y-5 shadow-card">
-          <div className="flex items-center justify-between pb-4 border-b border-[#E6DED2] flex-wrap gap-3">
+        <div className="p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#171817]/[0.13] space-y-5 shadow-card">
+          <div className="flex items-center justify-between pb-4 border-b border-[#171817]/[0.13] flex-wrap gap-3">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-[#9B7020]">
+              <div className="p-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-[#D13F20]">
                 <Megaphone className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-serif text-base font-semibold text-[#1A1816]">
+                <h3 className="font-display text-base font-semibold text-[#171817]">
                   Site-Wide Announcement Broadcast Bar
                 </h3>
-                <p className="text-xs text-[#555048]">
+                <p className="text-xs text-[#6B6A65]">
                   Displays at the top of the main website header for alerts, notices, and launches.
                 </p>
               </div>
@@ -158,7 +158,7 @@ export default function SettingsPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
               Announcement Message Copy
             </label>
             <input
@@ -166,16 +166,16 @@ export default function SettingsPage() {
               value={form.announcementText}
               onChange={(e) => setForm({ ...form, announcementText: e.target.value })}
               placeholder="e.g. EST. 2026 — MODERN ENGINEERING STUDIO"
-              className="w-full px-4 py-3 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] placeholder:text-[#8E8A84] focus:border-[#DCC7A1]"
+              className="w-full px-4 py-3 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] placeholder:text-[#6B6A65] focus:border-[#F15A3B]"
             />
           </div>
 
           {/* Live Preview Box */}
           {form.announcementActive && (
-            <div className="p-4 rounded-xl bg-gold/10 border border-gold/30 flex items-center gap-3 text-xs text-[#7D5A18]">
+            <div className="p-4 rounded-xl bg-[#FCEAE2] border border-[#F15A3B]/35 flex items-center gap-3 text-xs text-[#171817]">
               <span className="flex h-2.5 w-2.5 relative shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#DCC7A1] text-[#1A1816] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-gold-400"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#171817] text-[#F2EFE7] opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#F15A3B]"></span>
               </span>
               <span className="font-semibold font-mono tracking-wider">LIVE BANNER PREVIEW:</span>
               <span className="font-medium truncate">{form.announcementText || "No announcement text entered"}</span>
@@ -184,16 +184,16 @@ export default function SettingsPage() {
         </div>
 
         {/* Section 2: Hero Section Copy */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#E6DED2] space-y-5 shadow-card">
-          <div className="flex items-center gap-3 pb-4 border-b border-[#E6DED2]">
-            <div className="p-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-[#9B7020]">
+        <div className="p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#171817]/[0.13] space-y-5 shadow-card">
+          <div className="flex items-center gap-3 pb-4 border-b border-[#171817]/[0.13]">
+            <div className="p-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-[#D13F20]">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-serif text-base font-semibold text-[#1A1816]">
+              <h3 className="font-display text-base font-semibold text-[#171817]">
                 Hero Section Copy & Positioning
               </h3>
-              <p className="text-xs text-[#555048]">
+              <p className="text-xs text-[#6B6A65]">
                 The primary high-impact headline and narrative intro on the studio homepage.
               </p>
             </div>
@@ -201,7 +201,7 @@ export default function SettingsPage() {
 
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
                 Main Hero Headline
               </label>
               <input
@@ -209,12 +209,12 @@ export default function SettingsPage() {
                 value={form.heroHeadline}
                 onChange={(e) => setForm({ ...form, heroHeadline: e.target.value })}
                 placeholder="From Concept to Impact."
-                className="w-full px-4 py-3 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm font-serif font-semibold text-[#1A1816] focus:border-[#DCC7A1]"
+                className="w-full px-4 py-3 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm font-display font-semibold text-[#171817] focus:border-[#F15A3B]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
                 Hero Sub-headline / Narrative
               </label>
               <textarea
@@ -222,23 +222,23 @@ export default function SettingsPage() {
                 value={form.heroSubheadline}
                 onChange={(e) => setForm({ ...form, heroSubheadline: e.target.value })}
                 placeholder="We engineer high-performance digital products."
-                className="w-full px-4 py-3 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] leading-relaxed focus:border-[#DCC7A1]"
+                className="w-full px-4 py-3 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] leading-relaxed focus:border-[#F15A3B]"
               />
             </div>
           </div>
         </div>
 
         {/* Section 3: Brand & Contact Info */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#E6DED2] space-y-5 shadow-card">
-          <div className="flex items-center gap-3 pb-4 border-b border-[#E6DED2]">
-            <div className="p-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-[#9B7020]">
+        <div className="p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#171817]/[0.13] space-y-5 shadow-card">
+          <div className="flex items-center gap-3 pb-4 border-b border-[#171817]/[0.13]">
+            <div className="p-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-[#D13F20]">
               <Building className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-serif text-base font-semibold text-[#1A1816]">
+              <h3 className="font-display text-base font-semibold text-[#171817]">
                 Studio Identity & Communication Channels
               </h3>
-              <p className="text-xs text-[#555048]">
+              <p className="text-xs text-[#6B6A65]">
                 Official contact emails, phone numbers, and physical/remote HQ address.
               </p>
             </div>
@@ -246,7 +246,7 @@ export default function SettingsPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
                 Company / Brand Name
               </label>
               <input
@@ -254,12 +254,12 @@ export default function SettingsPage() {
                 value={form.companyName}
                 onChange={(e) => setForm({ ...form, companyName: e.target.value })}
                 placeholder="ClownBros Digital Ltd."
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] focus:border-[#DCC7A1]"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] focus:border-[#F15A3B]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
                 Studio Tagline
               </label>
               <input
@@ -267,70 +267,70 @@ export default function SettingsPage() {
                 value={form.tagline}
                 onChange={(e) => setForm({ ...form, tagline: e.target.value })}
                 placeholder="Modern Engineering Studio"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] focus:border-[#DCC7A1]"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] focus:border-[#F15A3B]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
                 Primary Contact Email
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-[#777065] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Mail className="w-4 h-4 text-[#6B6A65] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="email"
                   value={form.primaryEmail}
                   onChange={(e) => setForm({ ...form, primaryEmail: e.target.value })}
                   placeholder="hello@clownbros.com"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] font-mono focus:border-[#DCC7A1]"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] font-mono focus:border-[#F15A3B]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
                 Support / Client Inquiries Email
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-[#777065] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Mail className="w-4 h-4 text-[#6B6A65] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="email"
                   value={form.supportEmail}
                   onChange={(e) => setForm({ ...form, supportEmail: e.target.value })}
                   placeholder="singhmohit101103@gmail.com"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] font-mono focus:border-[#DCC7A1]"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] font-mono focus:border-[#F15A3B]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
                 Direct Telephone
               </label>
               <div className="relative">
-                <Phone className="w-4 h-4 text-[#777065] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Phone className="w-4 h-4 text-[#6B6A65] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   placeholder="+1 (555) 019-2831"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] font-mono focus:border-[#DCC7A1]"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] font-mono focus:border-[#F15A3B]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
                 Physical / Headquarters Address
               </label>
               <div className="relative">
-                <MapPin className="w-4 h-4 text-[#777065] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <MapPin className="w-4 h-4 text-[#6B6A65] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={form.address}
                   onChange={(e) => setForm({ ...form, address: e.target.value })}
                   placeholder="Global / Remote HQ"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] focus:border-[#DCC7A1]"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] focus:border-[#F15A3B]"
                 />
               </div>
             </div>
@@ -338,16 +338,16 @@ export default function SettingsPage() {
         </div>
 
         {/* Section 4: Social Media Networks */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#E6DED2] space-y-5 shadow-card">
-          <div className="flex items-center gap-3 pb-4 border-b border-[#E6DED2]">
-            <div className="p-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-[#9B7020]">
+        <div className="p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#171817]/[0.13] space-y-5 shadow-card">
+          <div className="flex items-center gap-3 pb-4 border-b border-[#171817]/[0.13]">
+            <div className="p-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-[#D13F20]">
               <Share2 className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-serif text-base font-semibold text-[#1A1816]">
+              <h3 className="font-display text-base font-semibold text-[#171817]">
                 Social Networks & Public Hubs
               </h3>
-              <p className="text-xs text-[#555048]">
+              <p className="text-xs text-[#6B6A65]">
                 Official studio URLs and handles linked in footer and contact hubs.
               </p>
             </div>
@@ -355,7 +355,7 @@ export default function SettingsPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
                 LinkedIn Company URL
               </label>
               <input
@@ -363,12 +363,12 @@ export default function SettingsPage() {
                 value={form.linkedinUrl}
                 onChange={(e) => setForm({ ...form, linkedinUrl: e.target.value })}
                 placeholder="https://linkedin.com/company/clownbros"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-xs text-[#1A1816] font-mono focus:border-[#DCC7A1]"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-xs text-[#171817] font-mono focus:border-[#F15A3B]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
                 X / Twitter Profile URL
               </label>
               <input
@@ -376,12 +376,12 @@ export default function SettingsPage() {
                 value={form.twitterUrl}
                 onChange={(e) => setForm({ ...form, twitterUrl: e.target.value })}
                 placeholder="https://x.com/clownbros"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-xs text-[#1A1816] font-mono focus:border-[#DCC7A1]"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-xs text-[#171817] font-mono focus:border-[#F15A3B]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
                 GitHub Organization URL
               </label>
               <input
@@ -389,12 +389,12 @@ export default function SettingsPage() {
                 value={form.githubUrl}
                 onChange={(e) => setForm({ ...form, githubUrl: e.target.value })}
                 placeholder="https://github.com/clownbros"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-xs text-[#1A1816] font-mono focus:border-[#DCC7A1]"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-xs text-[#171817] font-mono focus:border-[#F15A3B]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
                 Instagram Profile URL
               </label>
               <input
@@ -402,12 +402,12 @@ export default function SettingsPage() {
                 value={form.instagramUrl}
                 onChange={(e) => setForm({ ...form, instagramUrl: e.target.value })}
                 placeholder="https://instagram.com/clownbros"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-xs text-[#1A1816] font-mono focus:border-[#DCC7A1]"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-xs text-[#171817] font-mono focus:border-[#F15A3B]"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1.5 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1.5 font-semibold">
                 YouTube Channel URL
               </label>
               <input
@@ -415,7 +415,7 @@ export default function SettingsPage() {
                 value={form.youtubeUrl}
                 onChange={(e) => setForm({ ...form, youtubeUrl: e.target.value })}
                 placeholder="https://youtube.com/@clownbros"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-xs text-[#1A1816] font-mono focus:border-[#DCC7A1]"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-xs text-[#171817] font-mono focus:border-[#F15A3B]"
               />
             </div>
           </div>
@@ -426,7 +426,7 @@ export default function SettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="px-8 py-3 rounded-xl bg-[#DCC7A1] text-[#1A1816] hover:bg-[#C8AF7E] text-[#1A1816] font-bold text-sm font-mono uppercase tracking-wider flex items-center gap-2 transition-all shadow-sm hover:shadow-[0_0_25px_rgba(220,199,161,0.5)] disabled:opacity-50"
+            className="px-8 py-3 rounded-xl bg-[#171817] text-[#F2EFE7] hover:bg-[#F15A3B] text-[#171817] font-bold text-sm font-mono uppercase tracking-wider flex items-center gap-2 transition-all shadow-sm hover:shadow-[0_0_25px_rgba(220,199,161,0.5)] disabled:opacity-50"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             <span>Save All Agency Settings</span>

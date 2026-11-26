@@ -1,32 +1,32 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --primary: #DCC7A1;
-  --primary-hover: #C8AF7E;
-  
-  --background: #FAF8F4;
-  --background-secondary: #F3EEE5;
-  --card-bg: #FFFFFF;
-  --dark-section: #26231F;
-  
-  --text-heading: #222222;
-  --text-body: #5B5B5B;
-  --text-muted: #8E8A84;
-  
-  --border-color: #E6DED2;
-  --border-color-light: rgba(230, 222, 210, 0.5);
-  
-  --success: #4A8F63;
-  --error: #C75B56;
-  --warning: #D49B34;
-  
-  --font-fraunces: 'Fraunces', Georgia, serif;
-  --font-inter: 'Inter', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --bg-paper: #f2efe7;
+  --bg-paper-alt: #eae9e4;
+  --bg-s1: #f2efe7;
+  --bg-s2: #eae9e4;
+  --bg-s3: #fceae2;
+  --bg-s4: #eaf0f8;
+  --bg-s5: #eaf0e8;
+  --bg-s6: #f0edf8;
+  --bg-ink: #171817;
+  --bg-ink-elevated: #222322;
+  --accent-orange: #f15a3b;
+  --accent-cobalt: #3154d9;
+  --text-ink: #171817;
+  --text-muted: #6b6a65;
+  --text-paper: #f2efe7;
+  --text-paper-muted: #9e9b93;
+  --border-hairline: rgba(23, 24, 23, 0.13);
+  --border-hairline-dark: rgba(242, 239, 231, 0.14);
 }
 
 * {
@@ -36,73 +36,162 @@
 }
 
 body {
-  background-color: #FAF8F4;
-  color: #5B5B5B;
-  font-family: var(--font-inter), sans-serif;
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
+  font-family: var(--font-body), "Inter", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
-/* Luxury Editorial Scrollbar */
+.font-display {
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), "JetBrains Mono", monospace;
+}
+
+/* Studio Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF8F4;
+  background: var(--bg-paper);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D4C9B8;
-  border-radius: 3px;
+  background: rgba(23, 24, 23, 0.2);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #B39965;
+  background: var(--accent-orange);
 }
 
-/* Glassmorphism & Panel Classes */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(230, 222, 210, 0.9);
+/* Studio Buttons */
+.btn-studio-primary {
+  background-color: var(--bg-ink);
+  color: var(--text-paper);
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--bg-ink);
+  border-radius: 9999px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  display: inline-flex;
 }
 
-.glass-nav {
-  background: rgba(250, 248, 244, 0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(230, 222, 210, 0.8);
+.btn-studio-primary:hover {
+  background-color: var(--accent-orange);
+  border-color: var(--accent-orange);
+  color: var(--text-paper);
+  transform: translateY(-1px);
 }
 
-/* Gold Gradient Text */
-.gold-gradient-text {
-  background: linear-gradient(135deg, #1A1816 0%, #B39965 60%, #D49B34 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.btn-studio-accent {
+  background-color: var(--accent-orange);
+  color: var(--text-paper);
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--accent-orange);
+  border-radius: 9999px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  display: inline-flex;
 }
 
-.gold-border-glow {
-  box-shadow: 0 0 0 1px #DCC7A1, 0 8px 24px -4px rgba(212, 155, 52, 0.15);
+.btn-studio-accent:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.btn-studio-outline {
+  color: var(--text-ink);
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  letter-spacing: 0.02em;
+  background-color: transparent;
+  border: 1px solid rgba(23, 24, 23, 0.25);
+  border-radius: 9999px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  display: inline-flex;
+}
+
+.btn-studio-outline:hover {
+  border-color: var(--bg-ink);
+  background-color: var(--bg-ink);
+  color: var(--text-paper);
+}
+
+/* Editorial Underline Link */
+.link-editorial {
+  text-decoration: none;
+  display: inline-block;
+  position: relative;
+}
+
+.link-editorial::after {
+  content: "";
+  transform-origin: 100%;
+  background-color: currentColor;
+  width: 100%;
+  height: 1px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  transform: scaleX(0);
+}
+
+.link-editorial:hover::after {
+  transform-origin: 0;
+  transform: scaleX(1);
 }
 
 /* Form element inputs */
-input, textarea, select {
-  accent-color: #DCC7A1;
-  color: #222222;
-  background-color: #FFFFFF;
+input,
+textarea,
+select {
+  accent-color: var(--accent-orange);
+  color: var(--text-ink);
+  background-color: #ffffff;
 }
 
-input:focus, textarea:focus, select:focus {
+input:focus,
+textarea:focus,
+select:focus {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(220, 199, 161, 0.4), 0 0 12px rgba(220, 199, 161, 0.2);
-  border-color: #DCC7A1 !important;
+  box-shadow: 0 0 0 2px rgba(241, 90, 59, 0.18);
+  border-color: var(--accent-orange) !important;
 }
 
 option {
-  background-color: #FFFFFF;
-  color: #222222;
+  background-color: #ffffff;
+  color: var(--text-ink);
 }

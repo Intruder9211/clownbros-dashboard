@@ -2,7 +2,7 @@ import React from "react";
 import { cn } from "@/lib/utils";
 
 interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
-  variant?: "default" | "gold" | "success" | "warning" | "danger" | "info" | "outline";
+  variant?: "default" | "gold" | "orange" | "cobalt" | "ink" | "success" | "warning" | "danger" | "info" | "outline";
   size?: "sm" | "md";
 }
 
@@ -14,13 +14,16 @@ export function Badge({
   ...props
 }: BadgeProps) {
   const variantStyles = {
-    default: "bg-[#F3EEE5] text-[#222222] border border-[#E6DED2]",
-    gold: "bg-[#D49B34]/15 text-[#9B7020] border border-[#D49B34]/35 font-bold",
-    success: "bg-[#4A8F63]/15 text-[#2D6A44] border border-[#4A8F63]/35 font-semibold",
-    warning: "bg-[#D49B34]/15 text-[#9B7020] border border-[#D49B34]/35 font-semibold",
-    danger: "bg-[#C75B56]/15 text-[#9C3833] border border-[#C75B56]/35 font-semibold",
-    info: "bg-[#5B8FC7]/15 text-[#2C629C] border border-[#5B8FC7]/35 font-semibold",
-    outline: "bg-[#FFFFFF] text-[#5B5B5B] border border-[#E6DED2]",
+    default: "bg-[#EAE9E4] text-[#171817] border border-[#171817]/[0.13]",
+    gold: "bg-[#F15A3B]/10 text-[#C83E21] border border-[#F15A3B]/30 font-semibold",
+    orange: "bg-[#F15A3B]/10 text-[#C83E21] border border-[#F15A3B]/30 font-semibold",
+    cobalt: "bg-[#3154D9]/10 text-[#2643B3] border border-[#3154D9]/30 font-semibold",
+    ink: "bg-[#171817] text-[#F2EFE7] border border-[#171817] font-semibold",
+    success: "bg-emerald-500/10 text-emerald-800 border border-emerald-500/30 font-semibold",
+    warning: "bg-amber-500/10 text-amber-800 border border-amber-500/30 font-semibold",
+    danger: "bg-rose-500/10 text-rose-800 border border-rose-500/30 font-semibold",
+    info: "bg-[#3154D9]/10 text-[#2643B3] border border-[#3154D9]/30 font-semibold",
+    outline: "bg-[#FFFFFF] text-[#6B6A65] border border-[#171817]/[0.15]",
   };
 
   const sizeStyles = {

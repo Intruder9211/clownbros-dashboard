@@ -3,10 +3,19 @@ import { jwtVerify } from "jose/jwt/verify";
 import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
 
-const JWT_SECRET_STRING = process.env.JWT_SECRET || "clownbros_luxury_matrix_secret_key_2026_supreme_jwt_token";
-const JWT_SECRET = new TextEncoder().encode(JWT_SECRET_STRING);
-
 export const AUTH_COOKIE_NAME = "cb_matrix_session";
+export const JWT_ISSUER = "clownbros-hq";
+export const JWT_AUDIENCE = "clownbros-hq-admin";
+
+function getJwtSecret(): Uint8Array {
+  const secret = process.env.JWT_SECRET;
+  if (!secret || secret.length < 32) {
+    throw new Error(
+      "SECURITY ERROR: JWT_SECRET environment variable must be set and at least 32 characters long."
+    );
+  }
+  return new TextEncoder().encode(secret);
+}
 
 export interface SessionUser {
   id: string;
@@ -16,7 +25,7 @@ export interface SessionUser {
 }
 
 export async function hashPassword(password: string): Promise<string> {
-  return bcrypt.hash(password, 10);
+  return bcrypt.hash(password, 12);
 }
 
 export async function verifyPassword(password: string, hash: string): Promise<boolean> {
@@ -24,6 +33,7 @@ export async function verifyPassword(password: string, hash: string): Promise<bo
 }
 
 export async function createSessionToken(user: SessionUser): Promise<string> {
+  const jti = crypto.randomUUID();
   return new SignJWT({
     id: user.id,
     email: user.email,
@@ -31,19 +41,35 @@ export async function createSessionToken(user: SessionUser): Promise<string> {
     role: user.role,
   })
     .setProtectedHeader({ alg: "HS256" })
+    .setJti(jti)
+    .setIssuer(JWT_ISSUER)
+    .setAudience(JWT_AUDIENCE)
     .setIssuedAt()
-    .setExpirationTime("7d")
-    .sign(JWT_SECRET);
+    .setExpirationTime("24h")
+    .sign(getJwtSecret());
 }
 
 export async function verifySessionToken(token: string): Promise<SessionUser | null> {
   try {
-    const { payload } = await jwtVerify(token, JWT_SECRET);
+    const { payload } = await jwtVerify(token, getJwtSecret(), {
+      issuer: JWT_ISSUER,
+      audience: JWT_AUDIENCE,
+    });
+    if (
+      typeof payload.id !== "string" ||
+      typeof payload.email !== "string" ||
+      typeof payload.role !== "string"
+    ) {
+      return null;
+    }
+    if (!["SUPERADMIN", "ADMIN", "EDITOR"].includes(payload.role)) {
+      return null;
+    }
     return {
-      id: payload.id as string,
-      email: payload.email as string,
-      name: payload.name as string,
-      role: payload.role as "SUPERADMIN" | "ADMIN",
+      id: payload.id,
+      email: payload.email,
+      name: typeof payload.name === "string" ? payload.name : "Admin",
+      role: payload.role as SessionUser["role"],
     };
   } catch {
     return null;

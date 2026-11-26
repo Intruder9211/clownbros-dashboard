@@ -1,10 +1,19 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getCorsHeaders, logSecurityEvent, requireAdmin } from "@/lib/security";
+import { parseJsonBody, settingsUpdateSchema } from "@/lib/validation";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export async function GET() {
+export async function OPTIONS(req: Request) {
+  return new NextResponse(null, {
+    status: 204,
+    headers: getCorsHeaders(req, "GET, OPTIONS"),
+  });
+}
+
+export async function GET(req: Request) {
   try {
     let profile = await prisma.companyProfile.findFirst();
 
@@ -26,7 +35,7 @@ export async function GET() {
     return NextResponse.json(profile, {
       headers: {
         "Cache-Control": "public, s-maxage=5, stale-while-revalidate=30",
-        "Access-Control-Allow-Origin": "*",
+        ...getCorsHeaders(req, "GET, OPTIONS"),
       },
     });
   } catch (error) {
@@ -36,68 +45,57 @@ export async function GET() {
 }
 
 export async function PUT(req: Request) {
-  try {
-    const body = await req.json();
-    const {
-      companyName,
-      tagline,
-      primaryEmail,
-      supportEmail,
-      phone,
-      address,
-      instagramUrl,
-      youtubeUrl,
-      linkedinUrl,
-      twitterUrl,
-      githubUrl,
-      announcementText,
-      announcementActive,
-      heroHeadline,
-      heroSubheadline,
-    } = body;
+  const auth = await requireAdmin(req, ["SUPERADMIN", "ADMIN"]);
+  if (!auth.ok) return auth.response;
 
+  try {
+    const parsed = await parseJsonBody(req, settingsUpdateSchema);
+    if (!parsed.ok) return parsed.response;
+
+    const d = parsed.data;
     const existing = await prisma.companyProfile.findFirst();
     const profileId = existing?.id || "clownbros-profile";
 
     const profile = await prisma.companyProfile.upsert({
       where: { id: profileId },
       update: {
-        ...(companyName !== undefined && { companyName }),
-        ...(tagline !== undefined && { tagline }),
-        ...(primaryEmail !== undefined && { primaryEmail }),
-        ...(supportEmail !== undefined && { supportEmail }),
-        ...(phone !== undefined && { phone }),
-        ...(address !== undefined && { address }),
-        ...(instagramUrl !== undefined && { instagramUrl }),
-        ...(youtubeUrl !== undefined && { youtubeUrl }),
-        ...(linkedinUrl !== undefined && { linkedinUrl }),
-        ...(twitterUrl !== undefined && { twitterUrl }),
-        ...(githubUrl !== undefined && { githubUrl }),
-        ...(announcementText !== undefined && { announcementText }),
-        ...(announcementActive !== undefined && { announcementActive: Boolean(announcementActive) }),
-        ...(heroHeadline !== undefined && { heroHeadline }),
-        ...(heroSubheadline !== undefined && { heroSubheadline }),
+        ...(d.companyName !== undefined && { companyName: d.companyName }),
+        ...(d.tagline !== undefined && { tagline: d.tagline }),
+        ...(d.primaryEmail !== undefined && { primaryEmail: d.primaryEmail }),
+        ...(d.supportEmail !== undefined && { supportEmail: d.supportEmail || null }),
+        ...(d.phone !== undefined && { phone: d.phone }),
+        ...(d.address !== undefined && { address: d.address }),
+        ...(d.instagramUrl !== undefined && { instagramUrl: d.instagramUrl || null }),
+        ...(d.youtubeUrl !== undefined && { youtubeUrl: d.youtubeUrl || null }),
+        ...(d.linkedinUrl !== undefined && { linkedinUrl: d.linkedinUrl || null }),
+        ...(d.twitterUrl !== undefined && { twitterUrl: d.twitterUrl || null }),
+        ...(d.githubUrl !== undefined && { githubUrl: d.githubUrl || null }),
+        ...(d.announcementText !== undefined && { announcementText: d.announcementText }),
+        ...(d.announcementActive !== undefined && { announcementActive: d.announcementActive }),
+        ...(d.heroHeadline !== undefined && { heroHeadline: d.heroHeadline }),
+        ...(d.heroSubheadline !== undefined && { heroSubheadline: d.heroSubheadline }),
       },
       create: {
         id: profileId,
-        companyName: companyName || "ClownBros Digital Ltd.",
-        tagline: tagline || "Modern Engineering & Technology Studio",
-        primaryEmail: primaryEmail || "hello@clownbros.com",
-        supportEmail: supportEmail || "singhmohit101103@gmail.com",
-        phone: phone || null,
-        address: address || "Global / Remote HQ",
-        instagramUrl: instagramUrl || null,
-        youtubeUrl: youtubeUrl || null,
-        linkedinUrl: linkedinUrl || null,
-        twitterUrl: twitterUrl || null,
-        githubUrl: githubUrl || null,
-        announcementText: announcementText || null,
-        announcementActive: announcementActive !== undefined ? Boolean(announcementActive) : true,
-        heroHeadline: heroHeadline || null,
-        heroSubheadline: heroSubheadline || null,
+        companyName: d.companyName || "ClownBros Digital Ltd.",
+        tagline: d.tagline || "Modern Engineering & Technology Studio",
+        primaryEmail: d.primaryEmail || "hello@clownbros.com",
+        supportEmail: d.supportEmail || "support@clownbros.com",
+        phone: d.phone || null,
+        address: d.address || "Global / Remote HQ",
+        instagramUrl: d.instagramUrl || null,
+        youtubeUrl: d.youtubeUrl || null,
+        linkedinUrl: d.linkedinUrl || null,
+        twitterUrl: d.twitterUrl || null,
+        githubUrl: d.githubUrl || null,
+        announcementText: d.announcementText || null,
+        announcementActive: d.announcementActive ?? true,
+        heroHeadline: d.heroHeadline || null,
+        heroSubheadline: d.heroSubheadline || null,
       },
     });
 
+    logSecurityEvent("SETTINGS_UPDATED", { userId: auth.user.id });
     return NextResponse.json(profile);
   } catch (error) {
     console.error("PUT /api/settings error:", error);

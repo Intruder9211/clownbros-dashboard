@@ -9,13 +9,13 @@ export function ToastProvider() {
       theme="dark"
       toastOptions={{
         style: {
-          background: "#211E1A",
-          border: "1px solid #3A352E",
-          color: "#F5F0E8",
-          fontFamily: "var(--font-inter), sans-serif",
-          boxShadow: "0 10px 30px -5px rgba(0, 0, 0, 0.5), 0 0 1px 1px rgba(220, 199, 161, 0.2)",
+          background: "#171817",
+          border: "1px solid rgba(242, 239, 231, 0.14)",
+          color: "#F2EFE7",
+          fontFamily: "var(--font-body), Inter, sans-serif",
+          boxShadow: "0 12px 30px -6px rgba(23, 24, 23, 0.35)",
         },
-        className: "luxury-toast",
+        className: "studio-toast",
       }}
     />
   );

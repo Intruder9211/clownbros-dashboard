@@ -1,66 +1,82 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { checkRateLimit } from "@/lib/rate-limit";
+import { getClientIp, getCorsHeaders, requireAdmin } from "@/lib/security";
+import { inquiryCreateSchema, parseJsonBody } from "@/lib/validation";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Authorization",
-};
+const VALID_STATUSES = ["NEW", "IN_REVIEW", "CONTACTED", "ARCHIVED"] as const;
 
-export async function OPTIONS() {
+export async function OPTIONS(req: Request) {
   return new NextResponse(null, {
-    status: 200,
-    headers: corsHeaders,
+    status: 204,
+    headers: getCorsHeaders(req, "POST, OPTIONS"),
   });
 }
 
 export async function GET(req: Request) {
+  const auth = await requireAdmin(req, ["SUPERADMIN", "ADMIN", "EDITOR"]);
+  if (!auth.ok) return auth.response;
+
   try {
     const { searchParams } = new URL(req.url);
     const status = searchParams.get("status");
+    const validStatus =
+      status && VALID_STATUSES.includes(status as (typeof VALID_STATUSES)[number])
+        ? (status as (typeof VALID_STATUSES)[number])
+        : undefined;
 
     const inquiries = await prisma.inquiry.findMany({
-      where: {
-        ...(status && status !== "ALL" ? { status: status as any } : {}),
-      },
+      where: validStatus ? { status: validStatus } : undefined,
       orderBy: { createdAt: "desc" },
+      take: 200,
     });
 
-    return NextResponse.json(inquiries, { headers: corsHeaders });
+    return NextResponse.json(inquiries);
   } catch (error) {
     console.error("GET /api/inquiries error:", error);
-    return NextResponse.json({ error: "Failed to fetch inquiries" }, { status: 500, headers: corsHeaders });
+    return NextResponse.json({ error: "Failed to fetch inquiries" }, { status: 500 });
   }
 }
 
 export async function POST(req: Request) {
-  try {
-    const body = await req.json();
-    const { name, email, company, phone, budget, serviceNeeded, message } = body;
+  const cors = getCorsHeaders(req, "POST, OPTIONS");
 
-    if (!name || !email || !message) {
+  try {
+    const ip = getClientIp(req);
+    const limit = checkRateLimit(`inquiries:post:${ip}`, 10, 15 * 60 * 1000);
+    if (!limit.allowed) {
       return NextResponse.json(
-        { error: "Name, email, and message are required" },
-        { status: 400, headers: corsHeaders }
+        { error: "Too many submissions. Please try again later." },
+        {
+          status: 429,
+          headers: { ...cors, "Retry-After": String(limit.retryAfterSeconds) },
+        }
       );
     }
 
+    const parsed = await parseJsonBody(req, inquiryCreateSchema);
+    if (!parsed.ok) return parsed.response;
+
+    const d = parsed.data;
     const inquiry = await prisma.inquiry.create({
       data: {
-        name,
-        email: email.toLowerCase().trim(),
-        company: company || null,
-        phone: phone || null,
-        budget: budget || null,
-        serviceNeeded: serviceNeeded || null,
-        message,
+        name: d.name,
+        email: d.email.toLowerCase(),
+        company: d.company || null,
+        phone: d.phone || null,
+        budget: d.budget || null,
+        serviceNeeded: d.serviceNeeded || null,
+        message: d.message,
         status: "NEW",
       },
     });
 
-    return NextResponse.json(inquiry, { status: 201, headers: corsHeaders });
+    return NextResponse.json(inquiry, { status: 201, headers: cors });
   } catch (error) {
     console.error("POST /api/inquiries error:", error);
-    return NextResponse.json({ error: "Failed to submit inquiry" }, { status: 500, headers: corsHeaders });
+    return NextResponse.json(
+      { error: "Failed to submit inquiry" },
+      { status: 500, headers: cors }
+    );
   }
 }

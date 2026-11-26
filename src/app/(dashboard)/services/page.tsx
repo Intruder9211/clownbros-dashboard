@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import {
@@ -306,10 +306,10 @@ export default function ServicesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1A1816]">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#171817]">
             Services & Tech Stack Studio
           </h1>
-          <p className="text-xs sm:text-sm text-[#555048] mt-1">
+          <p className="text-xs sm:text-sm text-[#6B6A65] mt-1">
             Configure studio core capabilities, editorial descriptions, capability tags, and production tools.
           </p>
         </div>
@@ -318,7 +318,7 @@ export default function ServicesPage() {
           {activeTab === "services" ? (
             <button
               onClick={() => handleOpenServiceModal()}
-              className="px-5 py-2.5 rounded-xl bg-[#DCC7A1] text-[#1A1816] hover:bg-[#C8AF7E] text-[#1A1816] text-xs font-semibold uppercase tracking-wider font-mono flex items-center gap-2 transition-all shadow-sm hover:shadow-md"
+              className="px-5 py-2.5 rounded-xl bg-[#171817] text-[#F2EFE7] hover:bg-[#F15A3B] text-[#171817] text-xs font-semibold uppercase tracking-wider font-mono flex items-center gap-2 transition-all shadow-sm hover:shadow-md"
             >
               <Plus className="w-4 h-4" />
               <span>Add New Service</span>
@@ -326,7 +326,7 @@ export default function ServicesPage() {
           ) : (
             <button
               onClick={() => handleOpenTechModal()}
-              className="px-5 py-2.5 rounded-xl bg-[#DCC7A1] text-[#1A1816] hover:bg-[#C8AF7E] text-[#1A1816] text-xs font-semibold uppercase tracking-wider font-mono flex items-center gap-2 transition-all shadow-sm hover:shadow-md"
+              className="px-5 py-2.5 rounded-xl bg-[#171817] text-[#F2EFE7] hover:bg-[#F15A3B] text-[#171817] text-xs font-semibold uppercase tracking-wider font-mono flex items-center gap-2 transition-all shadow-sm hover:shadow-md"
             >
               <Plus className="w-4 h-4" />
               <span>Add Tech Item</span>
@@ -336,16 +336,16 @@ export default function ServicesPage() {
       </div>
 
       {/* Tabs & Controls */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pb-2 border-b border-[#E6DED2]">
-        <div className="flex items-center gap-1.5 sm:gap-2 bg-[#F3EEE5] p-1.5 rounded-xl border border-[#E6DED2] overflow-x-auto shrink-0">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pb-2 border-b border-[#171817]/[0.13]">
+        <div className="flex items-center gap-1.5 sm:gap-2 bg-[#EAE9E4] p-1.5 rounded-xl border border-[#171817]/[0.13] overflow-x-auto shrink-0">
           <button
             onClick={() => {
               setActiveTab("services");
               setSelectedCategory("ALL");
             }}
             className={`px-3 sm:px-4 py-2 rounded-lg text-xs font-medium font-mono uppercase tracking-wider transition-all whitespace-nowrap shrink-0 ${
-              activeTab === "services" ? "bg-[#26231F] text-[#FFFFFF] font-bold shadow-sm"
-                : "text-[#4A453E] hover:text-[#000000] hover:bg-[#EAE2D5] font-bold"
+              activeTab === "services" ? "bg-[#171817] text-[#FFFFFF] font-bold shadow-sm"
+                : "text-[#222322] hover:text-[#171817] hover:bg-[#EAE9E4] font-bold"
             }`}
           >
             Engineering Services ({services.length})
@@ -356,8 +356,8 @@ export default function ServicesPage() {
               setSelectedCategory("ALL");
             }}
             className={`px-3 sm:px-4 py-2 rounded-lg text-xs font-medium font-mono uppercase tracking-wider transition-all whitespace-nowrap shrink-0 ${
-              activeTab === "tech-stack" ? "bg-[#26231F] text-[#FFFFFF] font-bold shadow-sm"
-                : "text-[#4A453E] hover:text-[#000000] hover:bg-[#EAE2D5] font-bold"
+              activeTab === "tech-stack" ? "bg-[#171817] text-[#FFFFFF] font-bold shadow-sm"
+                : "text-[#222322] hover:text-[#171817] hover:bg-[#EAE9E4] font-bold"
             }`}
           >
             Tech Stack Matrix ({techStack.length})
@@ -366,13 +366,13 @@ export default function ServicesPage() {
 
         {/* Search Bar */}
         <div className="relative min-w-[240px]">
-          <Search className="w-4 h-4 text-[#8E8A84] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#6B6A65] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={`Search ${activeTab === "services" ? "services" : "technologies"}...`}
-            className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#E6DED2] text-xs text-[#1A1816] placeholder:text-[#8E8A84] focus:border-[#DCC7A1] shadow-sm"
+            className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#171817]/[0.13] text-xs text-[#171817] placeholder:text-[#6B6A65] focus:border-[#F15A3B] shadow-sm"
           />
         </div>
       </div>
@@ -380,14 +380,14 @@ export default function ServicesPage() {
       {/* Loading state */}
       {loading ? (
         <div className="p-16 flex flex-col items-center justify-center gap-3">
-          <Loader2 className="w-6 h-6 animate-spin text-[#9B7020]" />
-          <span className="text-xs font-mono text-[#555048]">Syncing with Neon DB...</span>
+          <Loader2 className="w-6 h-6 animate-spin text-[#D13F20]" />
+          <span className="text-xs font-mono text-[#6B6A65]">Syncing with Neon DB...</span>
         </div>
       ) : activeTab === "services" ? (
         /* SERVICES VIEW */
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {filteredServices.length === 0 ? (
-            <div className="col-span-2 p-12 text-center rounded-2xl bg-[#FFFFFF] border border-[#E6DED2] text-xs font-mono text-[#777065]">
+            <div className="col-span-2 p-12 text-center rounded-2xl bg-[#FFFFFF] border border-[#171817]/[0.13] text-xs font-mono text-[#6B6A65]">
               No services found matching current search. Click "+ Add New Service" to create one.
             </div>
           ) : (
@@ -395,14 +395,14 @@ export default function ServicesPage() {
               <div
                 key={service.id}
                 className={`p-6 rounded-2xl bg-[#FFFFFF] border transition-all duration-200 shadow-card flex flex-col justify-between group ${
-                  service.isActive ? "border-[#E6DED2] hover:border-[#DCC7A1]" : "border-[#E6DED2]/40 opacity-60"
+                  service.isActive ? "border-[#171817]/[0.13] hover:border-[#F15A3B]" : "border-[#171817]/[0.13]/40 opacity-60"
                 }`}
               >
                 <div>
                   {/* Top Bar */}
-                  <div className="flex items-center justify-between pb-3 border-b border-[#E6DED2] mb-3">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#171817]/[0.13] mb-3">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-mono text-xs font-bold text-[#9B7020]">
+                      <span className="font-mono text-xs font-bold text-[#D13F20]">
                         #{service.num}
                       </span>
                       <Badge variant="outline">{service.category}</Badge>
@@ -427,14 +427,14 @@ export default function ServicesPage() {
                       </button>
                       <button
                         onClick={() => handleOpenServiceModal(service)}
-                        className="p-1.5 rounded-lg text-[#9E9689] hover:text-[#9B7020] hover:bg-[#F3EEE5] border border-transparent hover:border-[#E6DED2] transition-colors"
+                        className="p-1.5 rounded-lg text-[#9E9B93] hover:text-[#D13F20] hover:bg-[#EAE9E4] border border-transparent hover:border-[#171817]/[0.13] transition-colors"
                         title="Edit Service"
                       >
                         <Edit2 className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleDeleteService(service.id, service.title)}
-                        className="p-1.5 rounded-lg text-[#9E9689] hover:text-rose-400 hover:bg-[#F3EEE5] border border-transparent hover:border-[#E6DED2] transition-colors"
+                        className="p-1.5 rounded-lg text-[#9E9B93] hover:text-rose-400 hover:bg-[#EAE9E4] border border-transparent hover:border-[#171817]/[0.13] transition-colors"
                         title="Delete Service"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -445,11 +445,11 @@ export default function ServicesPage() {
                   {/* Title & Summary */}
                   <h3
                     onClick={() => handleOpenServiceModal(service)}
-                    className="font-serif text-lg font-semibold text-[#1A1816] group-hover:text-[#7D5A18] transition-colors cursor-pointer"
+                    className="font-display text-lg font-semibold text-[#171817] group-hover:text-[#171817] transition-colors cursor-pointer"
                   >
                     {service.title}
                   </h3>
-                  <p className="text-xs text-[#555048] mt-1.5 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-[#6B6A65] mt-1.5 line-clamp-2 leading-relaxed">
                     {service.summary}
                   </p>
 
@@ -459,7 +459,7 @@ export default function ServicesPage() {
                       {service.capabilities.map((cap, i) => (
                         <span
                           key={i}
-                          className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-[#F9F6F0] border border-[#E6DED2] text-[#222222]"
+                          className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-[#F7F5F0] border border-[#171817]/[0.13] text-[#171817]"
                         >
                           {cap}
                         </span>
@@ -468,11 +468,11 @@ export default function ServicesPage() {
                   )}
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-[#E6DED2] flex items-center justify-between text-[11px] font-mono text-[#777065]">
+                <div className="mt-5 pt-3 border-t border-[#171817]/[0.13] flex items-center justify-between text-[11px] font-mono text-[#6B6A65]">
                   <span>Slug: /{service.slug}</span>
                   <button
                     onClick={() => handleOpenServiceModal(service)}
-                    className="text-[#9B7020] hover:text-[#7D5A18] font-medium underline flex items-center gap-1"
+                    className="text-[#D13F20] hover:text-[#171817] font-medium underline flex items-center gap-1"
                   >
                     <Edit2 className="w-3 h-3" />
                     <span>Edit Capability</span>
@@ -486,7 +486,7 @@ export default function ServicesPage() {
         /* TECH STACK VIEW */
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {filteredTechStack.length === 0 ? (
-            <div className="col-span-full p-12 text-center rounded-2xl bg-[#FFFFFF] border border-[#E6DED2] text-xs font-mono text-[#777065]">
+            <div className="col-span-full p-12 text-center rounded-2xl bg-[#FFFFFF] border border-[#171817]/[0.13] text-xs font-mono text-[#6B6A65]">
               No tech stack items found. Click "+ Add Tech Item" to register new tools.
             </div>
           ) : (
@@ -495,11 +495,11 @@ export default function ServicesPage() {
               return (
                 <div
                   key={item.id}
-                  className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E6DED2] hover:border-[#DCC7A1] transition-all flex flex-col justify-between shadow-card"
+                  className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#171817]/[0.13] hover:border-[#F15A3B] transition-all flex flex-col justify-between shadow-card"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <div className="p-2 rounded-lg bg-[#F9F6F0] border border-[#E6DED2] text-[#9B7020]">
+                      <div className="p-2 rounded-lg bg-[#F7F5F0] border border-[#171817]/[0.13] text-[#D13F20]">
                         <CategoryIcon className="w-4 h-4" />
                       </div>
                       <Badge variant="outline" size="sm">
@@ -508,30 +508,30 @@ export default function ServicesPage() {
                     </div>
                     <h4
                       onClick={() => handleOpenTechModal(item)}
-                      className="font-medium text-sm text-[#1A1816] mt-2 hover:text-[#9B7020] cursor-pointer"
+                      className="font-medium text-sm text-[#171817] mt-2 hover:text-[#D13F20] cursor-pointer"
                     >
                       {item.name}
                     </h4>
                     {item.description && (
-                      <p className="text-xs text-[#555048] mt-1">{item.description}</p>
+                      <p className="text-xs text-[#6B6A65] mt-1">{item.description}</p>
                     )}
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-[#E6DED2] flex items-center justify-between">
-                    <span className="text-[10px] font-mono text-[#777065]">
+                  <div className="mt-4 pt-3 border-t border-[#171817]/[0.13] flex items-center justify-between">
+                    <span className="text-[10px] font-mono text-[#6B6A65]">
                       Order: {item.order}
                     </span>
                     <div className="flex items-center gap-1">
                       <button
                         onClick={() => handleOpenTechModal(item)}
-                        className="p-1 text-[#777065] hover:text-[#9B7020] transition-colors"
+                        className="p-1 text-[#6B6A65] hover:text-[#D13F20] transition-colors"
                         title="Edit Item"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
                       </button>
                       <button
                         onClick={() => handleDeleteTech(item.id, item.name)}
-                        className="p-1 text-[#777065] hover:text-rose-400 transition-colors"
+                        className="p-1 text-[#6B6A65] hover:text-rose-400 transition-colors"
                         title="Delete Item"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -556,7 +556,7 @@ export default function ServicesPage() {
         <form onSubmit={handleSaveService} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1 font-semibold">
                 Service Title *
               </label>
               <input
@@ -565,11 +565,11 @@ export default function ServicesPage() {
                 value={serviceForm.title}
                 onChange={(e) => handleTitleChange(e.target.value)}
                 placeholder="e.g. Custom Software Engineering"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] placeholder:text-[#8E8A84] focus:border-[#DCC7A1]"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] placeholder:text-[#6B6A65] focus:border-[#F15A3B]"
               />
             </div>
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1 font-semibold">
                 Index Number
               </label>
               <input
@@ -577,14 +577,14 @@ export default function ServicesPage() {
                 value={serviceForm.num}
                 onChange={(e) => setServiceForm({ ...serviceForm, num: e.target.value })}
                 placeholder="01"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] font-mono focus:border-[#DCC7A1]"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] font-mono focus:border-[#F15A3B]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1 font-semibold">
                 URL Slug *
               </label>
               <input
@@ -593,17 +593,17 @@ export default function ServicesPage() {
                 value={serviceForm.slug}
                 onChange={(e) => setServiceForm({ ...serviceForm, slug: e.target.value })}
                 placeholder="custom-software-engineering"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#7D5A18] font-mono focus:border-[#DCC7A1]"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] font-mono focus:border-[#F15A3B]"
               />
             </div>
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1 font-semibold">
                 Category
               </label>
               <select
                 value={serviceForm.category}
                 onChange={(e) => setServiceForm({ ...serviceForm, category: e.target.value })}
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] focus:border-[#DCC7A1]"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] focus:border-[#F15A3B]"
               >
                 <option value="Engineering">Engineering</option>
                 <option value="AI & Machine Learning">AI & Machine Learning</option>
@@ -615,7 +615,7 @@ export default function ServicesPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1 font-semibold">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1 font-semibold">
               Short Editorial Summary *
             </label>
             <input
@@ -624,12 +624,12 @@ export default function ServicesPage() {
               value={serviceForm.summary}
               onChange={(e) => setServiceForm({ ...serviceForm, summary: e.target.value })}
               placeholder="1-2 sentences overview displayed on service cards"
-              className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] placeholder:text-[#8E8A84] focus:border-[#DCC7A1]"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] placeholder:text-[#6B6A65] focus:border-[#F15A3B]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1 font-semibold">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1 font-semibold">
               Full Detailed Description
             </label>
             <textarea
@@ -637,7 +637,7 @@ export default function ServicesPage() {
               value={serviceForm.description}
               onChange={(e) => setServiceForm({ ...serviceForm, description: e.target.value })}
               placeholder="In-depth explanation of deliverables, technical approach, and architectural guarantees"
-              className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] placeholder:text-[#8E8A84] focus:border-[#DCC7A1] leading-relaxed"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] placeholder:text-[#6B6A65] focus:border-[#F15A3B] leading-relaxed"
             />
           </div>
 
@@ -650,7 +650,7 @@ export default function ServicesPage() {
             helperText="e.g. Next.js 15, Distributed Systems, Go Microservices, Low-latency Caching"
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-[#F9F6F0] border border-[#E6DED2]">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13]">
             <Switch
               label="Live / Active"
               checked={serviceForm.isActive}
@@ -662,7 +662,7 @@ export default function ServicesPage() {
               onChange={(checked) => setServiceForm({ ...serviceForm, featured: checked })}
             />
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1 font-semibold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1 font-semibold">
                 Display Order
               </label>
               <input
@@ -671,23 +671,23 @@ export default function ServicesPage() {
                 onChange={(e) =>
                   setServiceForm({ ...serviceForm, order: parseInt(e.target.value) || 0 })
                 }
-                className="w-full px-3 py-1.5 rounded-lg bg-[#FFFFFF] border border-[#E6DED2] text-sm text-[#1A1816] focus:border-[#DCC7A1]"
+                className="w-full px-3 py-1.5 rounded-lg bg-[#FFFFFF] border border-[#171817]/[0.13] text-sm text-[#171817] focus:border-[#F15A3B]"
               />
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[#E6DED2] flex items-center justify-end gap-3 sticky bottom-0 bg-[#FFFFFF] py-2 z-10">
+          <div className="pt-4 border-t border-[#171817]/[0.13] flex items-center justify-end gap-3 sticky bottom-0 bg-[#FFFFFF] py-2 z-10">
             <button
               type="button"
               onClick={() => setIsServiceModalOpen(false)}
-              className="px-5 py-2.5 rounded-xl border border-[#D4C9B8] text-xs font-mono uppercase text-[#332F2A] hover:text-[#000000] hover:bg-[#EAE2D5] font-bold transition-colors"
+              className="px-5 py-2.5 rounded-xl border border-[#171817]/25 text-xs font-mono uppercase text-[#222322] hover:text-[#171817] hover:bg-[#EAE9E4] font-bold transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmittingService}
-              className="px-6 py-2.5 rounded-xl bg-[#DCC7A1] text-[#1A1816] hover:bg-[#C8AF7E] text-[#1A1816] text-xs font-semibold font-mono uppercase tracking-wider flex items-center gap-2 shadow-sm hover:shadow-md disabled:opacity-50"
+              className="px-6 py-2.5 rounded-xl bg-[#171817] text-[#F2EFE7] hover:bg-[#F15A3B] text-[#171817] text-xs font-semibold font-mono uppercase tracking-wider flex items-center gap-2 shadow-sm hover:shadow-md disabled:opacity-50"
             >
               {isSubmittingService ? (
                 <>
@@ -715,7 +715,7 @@ export default function ServicesPage() {
       >
         <form onSubmit={handleSaveTech} className="space-y-4">
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1 font-semibold">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1 font-semibold">
               Tech / Tool Name *
             </label>
             <input
@@ -724,18 +724,18 @@ export default function ServicesPage() {
               value={techForm.name}
               onChange={(e) => setTechForm({ ...techForm, name: e.target.value })}
               placeholder="e.g. Next.js 15, PyTorch, Kubernetes"
-              className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] focus:border-[#DCC7A1]"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] focus:border-[#F15A3B]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1 font-semibold">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1 font-semibold">
               Category
             </label>
             <select
               value={techForm.category}
               onChange={(e) => setTechForm({ ...techForm, category: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] focus:border-[#DCC7A1]"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] focus:border-[#F15A3B]"
             >
               <option value="frontend">Frontend</option>
               <option value="backend">Backend</option>
@@ -746,7 +746,7 @@ export default function ServicesPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#9B7020] mb-1 font-semibold">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#D13F20] mb-1 font-semibold">
               Short Description / Version Note
             </label>
             <input
@@ -754,18 +754,18 @@ export default function ServicesPage() {
               value={techForm.description}
               onChange={(e) => setTechForm({ ...techForm, description: e.target.value })}
               placeholder="e.g. React 19 App Router & Server Components"
-              className="w-full px-4 py-2.5 rounded-xl bg-[#F9F6F0] border border-[#E6DED2] text-sm text-[#1A1816] focus:border-[#DCC7A1]"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13] text-sm text-[#171817] focus:border-[#F15A3B]"
             />
           </div>
 
-          <div className="flex items-center justify-between p-3 rounded-xl bg-[#F9F6F0] border border-[#E6DED2]">
+          <div className="flex items-center justify-between p-3 rounded-xl bg-[#F7F5F0] border border-[#171817]/[0.13]">
             <Switch
               label="Active"
               checked={techForm.isActive}
               onChange={(checked) => setTechForm({ ...techForm, isActive: checked })}
             />
             <div className="w-24">
-              <label className="block text-[11px] font-mono uppercase text-[#9B7020] mb-1">
+              <label className="block text-[11px] font-mono uppercase text-[#D13F20] mb-1">
                 Order
               </label>
               <input
@@ -774,23 +774,23 @@ export default function ServicesPage() {
                 onChange={(e) =>
                   setTechForm({ ...techForm, order: parseInt(e.target.value) || 0 })
                 }
-                className="w-full px-3 py-1.5 rounded-lg bg-[#FFFFFF] border border-[#E6DED2] text-xs text-[#1A1816] focus:border-[#DCC7A1]"
+                className="w-full px-3 py-1.5 rounded-lg bg-[#FFFFFF] border border-[#171817]/[0.13] text-xs text-[#171817] focus:border-[#F15A3B]"
               />
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[#E6DED2] flex items-center justify-end gap-3 sticky bottom-0 bg-[#FFFFFF] py-2">
+          <div className="pt-4 border-t border-[#171817]/[0.13] flex items-center justify-end gap-3 sticky bottom-0 bg-[#FFFFFF] py-2">
             <button
               type="button"
               onClick={() => setIsTechModalOpen(false)}
-              className="px-5 py-2.5 rounded-xl border border-[#D4C9B8] text-xs font-mono uppercase text-[#332F2A] hover:text-[#000000] hover:bg-[#EAE2D5] font-bold transition-colors"
+              className="px-5 py-2.5 rounded-xl border border-[#171817]/25 text-xs font-mono uppercase text-[#222322] hover:text-[#171817] hover:bg-[#EAE9E4] font-bold transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmittingTech}
-              className="px-6 py-2.5 rounded-xl bg-[#DCC7A1] text-[#1A1816] hover:bg-[#C8AF7E] text-[#1A1816] text-xs font-semibold font-mono uppercase tracking-wider flex items-center gap-2"
+              className="px-6 py-2.5 rounded-xl bg-[#171817] text-[#F2EFE7] hover:bg-[#F15A3B] text-[#171817] text-xs font-semibold font-mono uppercase tracking-wider flex items-center gap-2"
             >
               {isSubmittingTech ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               <span>Save Tech Item</span>
